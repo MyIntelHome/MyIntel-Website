@@ -7,6 +7,7 @@ import { EditorialHero } from "@/components/EditorialHero";
 import { EditorialImage } from "@/components/EditorialImage";
 import { AudiencePaths } from "@/components/AudiencePaths";
 import { CtaBand } from "@/components/CtaBand";
+import { DayWithMyIntel } from "@/components/DayWithMyIntel";
 import { FallStats, RoutineInsight, Steps, TrustRow } from "@/components/Proof";
 import { Activity, ArrowRight, Bell, Check, ClipboardCheck, DoorOpen, Home, Moon, Phone, PersonStanding, Sparkles, Wrench } from "@/components/icons";
 
@@ -61,6 +62,8 @@ export default function HomePage() {
     </section>
 
     <RoutineInsight tint />
+
+    <DayWithMyIntel />
 
     <section className="story-section container-x" aria-labelledby="home-plans">
       <div className="story-heading"><div><p className="eyebrow">Three plans</p><h2 id="home-plans" className="story-title mt-4">Start simple. Add help as needs grow.</h2></div><p className="story-lead">Every plan includes a help button answered 24/7 and free professional setup. Each step up covers more of the home.</p></div>
