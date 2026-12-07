@@ -333,61 +333,47 @@ section.bg-navy :focus-visible, section.bg-navy-dark :focus-visible, footer :foc
 .package-card-body .package-benefits { margin-top: 0; }
 
 
-/* A Day with MyIntel: a compact example day. Cards shift from morning light to night. */
-.day-section { background: linear-gradient(180deg, #fbf3e3 0%, #faf8f4 100%); padding: 64px 0; }
-.day-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 16px; color: #55627a; }
-.day-legend li { display: flex; align-items: center; gap: 8px; }
-.day-chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
-.day-chip-plan { background: #dcebe2; color: #1d4d33; }
-.day-chip-example { border: 1.5px dashed #6b7b96; color: #3d4a61; }
-.day-grid { display: grid; gap: 14px; margin-top: 32px; }
-.day-card { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; border-radius: 20px; border: 1px solid #e3e0d8; padding: 18px; }
-.day-head { display: flex; align-items: center; gap: 10px; }
-.day-icon { display: flex; width: 36px; height: 36px; flex: none; align-items: center; justify-content: center; border-radius: 50%; }
-.day-time { font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-.day-title { font-family: var(--font-manrope), sans-serif; font-size: 20px; line-height: 1.25; font-weight: 800; color: #1e3357; }
-.day-says { font-size: 17px; line-height: 1.45; font-style: italic; color: #1e3357; }
-.day-help { margin-top: auto; display: grid; gap: 6px; justify-items: start; font-size: 15px; line-height: 1.45; color: #55627a; }
-/* Morning to night */
-.day-morning { background: #fff6e4; }
-.day-morning .day-icon { background: #d9a441; color: #101d33; }
-.day-morning .day-time { color: #8a5a12; }
-.day-midday { background: #fff; }
-.day-midday .day-icon { background: #e1eef8; color: #17658f; }
-.day-midday .day-time { color: #17658f; }
-.day-afternoon { background: #e1eef8; border-color: #cfe0ee; }
-.day-afternoon .day-icon { background: #f3d39a; color: #5c3d0a; }
-.day-afternoon .day-time { color: #17658f; }
-.day-evening, .day-night { border-color: transparent; }
-.day-evening { background: #1e3357; }
-.day-night { background: #101d33; }
-.day-evening .day-icon { background: rgba(250, 248, 244, 0.12); color: #faf8f4; }
-.day-night .day-icon { background: rgba(250, 248, 244, 0.12); color: #d9a441; }
-.day-evening .day-time, .day-night .day-time { color: #d9a441; }
-.day-evening .day-title, .day-night .day-title, .day-evening .day-says, .day-night .day-says { color: #faf8f4; }
-.day-evening .day-help, .day-night .day-help { color: rgba(250, 248, 244, 0.85); }
-.day-evening .day-chip-plan, .day-night .day-chip-plan { background: rgba(220, 235, 226, 0.18); color: #dcebe2; }
-.day-evening .day-chip-example, .day-night .day-chip-example { border-color: rgba(250, 248, 244, 0.55); color: rgba(250, 248, 244, 0.9); }
-/* Closing panel */
-.day-close { margin-top: 20px; display: grid; gap: 20px; align-items: center; border-radius: 24px; background: linear-gradient(135deg, #1e3357 0%, #101d33 100%); padding: 28px; }
+/* A Day with MyIntel: an open timeline. Stops shift from morning gold to night navy along one line. */
+.day-section { background: linear-gradient(180deg, #fbf3e3 0%, #faf8f4 45%, #eaf3fa 100%); padding: 64px 0; }
+.day-line { --gap: 20px; display: grid; grid-auto-flow: column; grid-auto-columns: 78%; column-gap: var(--gap); margin: 36px -24px 0; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 12px; scroll-padding-inline: 24px; }
+.day-stop { position: relative; min-width: 0; scroll-snap-align: start; padding-right: 8px; }
+/* The line runs from this stop's icon to the next one */
+.day-stop::before { content: ""; position: absolute; top: 23px; left: 24px; right: calc(-1 * var(--gap)); height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--day-c), var(--day-next)); }
+.day-stop:last-child::before { display: none; }
+.day-node { position: relative; z-index: 1; display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 50%; border: 4px solid #faf8f4; background: var(--day-c); color: var(--day-ink); box-shadow: 0 6px 14px -8px rgba(16, 29, 51, 0.5); }
+.day-morning { --day-c: #d9a441; --day-next: #e8c27a; --day-ink: #101d33; }
+.day-midday { --day-c: #a9cbe4; --day-next: #7fb6dd; --day-ink: #17375a; }
+.day-afternoon { --day-c: #5aa9d9; --day-next: #2e96d1; --day-ink: #fff; }
+.day-evening { --day-c: #1e3357; --day-next: #101d33; --day-ink: #faf8f4; }
+.day-night { --day-c: #101d33; --day-next: #101d33; --day-ink: #d9a441; }
+.day-morning:nth-child(2) { --day-next: #a9cbe4; }
+.day-midday:nth-child(4) { --day-next: #5aa9d9; }
+.day-afternoon:nth-child(6) { --day-next: #1e3357; }
+.day-time { margin-top: 16px; font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #8a5a12; }
+.day-midday .day-time, .day-afternoon .day-time { color: #17658f; }
+.day-evening .day-time, .day-night .day-time { color: #1e3357; }
+.day-title { margin-top: 4px; font-family: var(--font-manrope), sans-serif; font-size: 21px; line-height: 1.25; font-weight: 800; color: #1e3357; }
+.day-says { margin-top: 10px; border-left: 3px solid var(--day-c); padding-left: 12px; font-size: 17px; line-height: 1.45; font-style: italic; color: #1e3357; }
+.day-help { margin-top: 10px; font-size: 16px; line-height: 1.5; color: #55627a; }
+.day-swipe { margin-top: 4px; font-size: 15px; color: #55627a; }
+/* Closing banner */
+.day-close { margin-top: 40px; display: grid; gap: 20px; align-items: center; border-radius: 24px; background: linear-gradient(135deg, #1e3357 0%, #101d33 100%); padding: 28px; }
 .day-close :focus-visible { outline-color: #faf8f4; }
 .day-note { margin-top: 16px; max-width: 56rem; font-size: 14px; line-height: 1.55; color: #6b7280; }
-/* Phones: one swipeable row instead of a long stack */
-@media (max-width: 639px) {
-  .day-grid { grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -24px; padding: 0 24px 10px; scroll-padding-inline: 24px; }
-  .day-card { scroll-snap-align: start; animation: none !important; }
+/* Tablets and up: two rows of four, each row with its own line */
+@media (min-width: 640px) {
+  .day-line { --gap: 28px; grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 44px; margin: 44px 0 0; overflow: visible; padding: 0; }
+  .day-stop:nth-child(4n)::before { display: none; }
+  .day-swipe { display: none; }
 }
-.day-swipe { margin-top: 8px; font-size: 15px; color: #55627a; }
-@media (min-width: 640px) { .day-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .day-swipe { display: none; } }
 @media (min-width: 1024px) {
   .day-section { padding: 88px 0; }
-  .day-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .day-close { grid-template-columns: minmax(0, 1fr) auto; padding: 32px 40px; }
 }
-/* Cards ease in as they scroll into view, where the browser supports it. Content is fully visible otherwise. */
+/* Stops ease in as they scroll into view (larger screens only, where the browser supports it). Visible otherwise. */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .day-card { animation: day-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+    .day-stop { animation: day-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
   }
 }
 @keyframes day-rise { from { opacity: 0.25; transform: translateY(20px); } to { opacity: 1; transform: none; } }

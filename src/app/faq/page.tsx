@@ -21,12 +21,12 @@ const groups=[
  {name:"Help and safety",items:[
   {q:"How do you know when something is off?",a:"Small sensors notice everyday movement, like moving between rooms, opening doors and time in bed. Over time they learn what a usual day looks like and notice changes, like a late start to the day or more trips to the bathroom at night. Our team and the family you choose get a heads up."},
   {q:"Who answers when I press the help button?",a:"A trained person at a UL-listed response center, 24 hours a day. They talk with you, send help if needed and let your family know."},
-  {q:"Who does the home safety visit?",a:"A licensed, insured occupational therapist with CAPS (Certified Aging-in-Place Specialist) certification. The visit is included with HomeProtect and HomeComplete."},
+  {q:"Who does the home safety visit?",a:"A licensed, insured occupational therapist with CAPS (Certified Aging-in-Place Specialist) certification. Call us to set one up."},
   {q:"Will every fall be found?",a:"No system can promise that. Fall sensors work in the rooms where we set them up, and the help button works when it is pressed. Together they give two ways to get help fast."},
   {q:"Does this replace care or 911?",a:"No. MyIntel adds safety at home. It does not diagnose anything or replace care, visits or emergency services."},
  ]},
  {name:"Privacy and family",items:[
-  {q:"Are there cameras?",a:"No. Room sensors notice movement, not faces. The voice unit in some plans uses a microphone only for help calls."},
+  {q:"Are there cameras?",a:"No. Room sensors notice movement, not faces. If a home has a voice unit, its microphone is used only for help calls."},
   {q:"Who gets updates?",a:"You choose. Most people pick one or two family members. A care team can be added too, with your OK. You can change it any time."},
   {q:"Do I have to wear something?",a:"Just the help button, on the wrist or around the neck. The room sensors work on their own."},
   {q:"Can the plan change over time?",a:"Yes. As needs change, we can add sensors or move to a bigger plan. We go over any cost first."},

@@ -3,7 +3,7 @@ import { ArrowRight } from "@/components/icons";
 import { EditorialImage } from "@/components/EditorialImage";
 
 const paths = [
-  { label: "For you", title: "Stay at home, on your terms.", body: "Keep your routines and your independence, with help a button press away.", image: "/photos/editorial/home-independence.png", alt: "Older woman holding a mug of coffee by a sunny kitchen window with mountains outside", href: "/solutions", link: "Explore your options" },
+  { label: "For you", title: "Stay at home, on your terms.", body: "Keep your routines and your independence, with help a button press away.", image: "/photos/editorial/home-independence.png", alt: "Older woman holding a mug of coffee by a sunny kitchen window with mountains outside", href: "/assessments", link: "Explore your options" },
   { label: "For families", title: "Make room for time together.", body: "Know they are okay without calling five times a day.", image: "/photos/editorial/family-connection.png", alt: "Father and adult daughter laughing over a photo album at the kitchen table", href: "/families", link: "Support for families" },
   { label: "For care companies", title: "Watch over every client.", body: "Get the sensors, the training and a dashboard for your whole team.", image: "/photos/app-nightstand.jpg", alt: "Phone on a nightstand showing a MyIntel list of residents and recent alerts, with a sensor on the wall", href: "/partners", link: "MyIntel for professionals" },
 ];

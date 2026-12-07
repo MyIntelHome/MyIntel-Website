@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { guides } from "@/lib/guides";
+import { showPackages } from "@/lib/flags";
 
 const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/families", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/solutions", priority: 0.9, changeFrequency: "monthly" },
+  ...(showPackages ? [{ path: "/solutions", priority: 0.9, changeFrequency: "monthly" as const }] : []),
   { path: "/assessments", priority: 0.9, changeFrequency: "monthly" },
   { path: "/partners", priority: 0.8, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.8, changeFrequency: "monthly" },

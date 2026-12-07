@@ -3,6 +3,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import type { ComponentType, SVGProps } from "react";
 import { site } from "@/lib/site";
+import { showPackages } from "@/lib/flags";
 import { EditorialHero } from "@/components/EditorialHero";
 import { EditorialImage } from "@/components/EditorialImage";
 import { AudiencePaths } from "@/components/AudiencePaths";
@@ -65,7 +66,7 @@ export default function HomePage() {
 
     <DayWithMyIntel />
 
-    <section className="story-section container-x" aria-labelledby="home-plans">
+    {showPackages && <section className="story-section container-x" aria-labelledby="home-plans">
       <div className="story-heading"><div><p className="eyebrow">Three plans</p><h2 id="home-plans" className="story-title mt-4">Start simple. Add help as needs grow.</h2></div><p className="story-lead">Every plan includes a help button answered 24/7 and free professional setup. Each step up covers more of the home.</p></div>
       <ol className="plan-ladder mt-10">{plans.map((p, i) => <li key={p.id} className={`plan-step plan-step-${i + 1}`}>
         <div className="plan-step-head"><p className="plan-tag">{p.tag}</p><h3>{p.name}</h3><p className="plan-best">{p.bestFor}</p></div>
@@ -75,7 +76,7 @@ export default function HomePage() {
         </div>
       </li>)}</ol>
       <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><p className="text-lg text-navy">Prices are being finalized. Call <a href={site.phoneHref} className="font-bold underline underline-offset-4">{site.phone}</a> for a quote for your home.</p><Link href="/solutions" className="story-link">Compare plans in detail <ArrowRight aria-hidden="true" className="h-5 w-5" /></Link></div>
-    </section>
+    </section>}
 
     <Steps tint />
 

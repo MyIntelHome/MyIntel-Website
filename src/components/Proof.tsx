@@ -27,7 +27,7 @@ type Step = { icon: ComponentType<SVGProps<SVGSVGElement>>; title: string; body:
 
 const familySteps: Step[] = [
   { icon: ClipboardCheck, title: "Choose your starting point", body: "Take the free online home check, or contact us about a system. The online check is optional." },
-  { icon: Home, title: "Home safety visit", body: "A licensed occupational therapist walks the home with you and spots fall risks. Included with HomeProtect and HomeComplete." },
+  { icon: Home, title: "Home safety visit", body: "A licensed occupational therapist walks the home with you and spots fall risks." },
   { icon: Wrench, title: "Free professional setup", body: "Insured installers put the sensors and help button where they help most, then show everyone how they work." },
   { icon: Sparkles, title: "We notice changes", body: "The sensors learn the usual day and let you know when something is different. The help button is answered 24/7." },
 ];
@@ -58,7 +58,7 @@ export function RoutineInsight({ tint = false, audience = "family" }: { tint?: b
       </div>
       <div className="routine-card"><p className="text-base font-extrabold uppercase tracking-wider text-blue">{audience === "pro" ? "Changes we can flag" : "Changes it can notice"}</p>
         <ul className="mt-5 space-y-4">{flags.map(f => <li key={f.text} className="flex items-center gap-4"><span className="trust-icon shrink-0"><f.icon className="h-6 w-6" /></span><span className="text-lg font-bold leading-snug text-navy">{f.text}</span></li>)}</ul>
-        <p className="mt-6 text-base leading-relaxed text-clay">What we can see depends on the sensors in the home. Sleep details need the HomeComplete bed sensor.</p>
+        <p className="mt-6 text-base leading-relaxed text-clay">What we can see depends on the sensors in the home. Sleep details need a bed sensor.</p>
       </div>
     </div>
   </section>;

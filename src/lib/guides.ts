@@ -49,14 +49,14 @@ export const guides: Guide[] = [
       {
         heading: "How to start",
         paragraphs: [
-          "You can start with our free online home check. It takes a few minutes and shows what may need a closer look. A home safety visit by a licensed OT is included with our HomeProtect and HomeComplete plans, and we set up homes in the Denver metro area.",
+          "You can start with our free online home check. It takes a few minutes and shows what may need a closer look. For a closer look, a licensed OT can visit the home. We work across the Denver metro area.",
         ],
       },
     ],
     faqs: [
       { q: "How long does a home safety assessment take?", a: "Most visits take about 1 to 2 hours. It depends on the size of the home and how many rooms need a close look." },
       { q: "Do I need to be there?", a: "Yes, it works best when the person who lives there is home, and family is welcome too. The OT sees how everyday tasks are done, which is a big part of finding the right fixes." },
-      { q: "Is a home safety assessment included with MyIntel?", a: "Yes. A home safety visit by a licensed, insured occupational therapist is included with the HomeProtect and HomeComplete plans. Call us for a quote." },
+      { q: "Is a home safety assessment included with MyIntel?", a: "Yes. A licensed, insured occupational therapist can visit the home and walk through it with you. Call us to set one up." },
     ],
     updated: "2026-10-26",
   },
@@ -97,7 +97,7 @@ export const guides: Guide[] = [
       {
         heading: "How MyIntel does it",
         paragraphs: [
-          "Every MyIntel plan includes a help button answered 24/7 by a trained person at a UL-listed response center. HomeProtect and HomeComplete add fall sensing in key rooms and sensors that learn the usual day and notice when it changes. There are no cameras. No system can promise to catch every fall, which is why we use more than one way to get help.",
+          "A MyIntel system can include a help button answered 24/7 by a trained person at a UL-listed response center, fall sensing in key rooms and sensors that learn the usual day and notice when it changes. There are no cameras. No system can promise to catch every fall, which is why we use more than one way to get help.",
         ],
       },
     ],

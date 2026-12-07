@@ -7,17 +7,15 @@ Key facts:
 - Founded by Austin Gough. Contact: (720) 989-1123, info@myintelhome.com. We reply within one business day.
 - Home safety visits are done by licensed, insured occupational therapists with CAPS (Certified Aging-in-Place Specialist) certification.
 - No cameras. Room sensors notice movement, not faces.
-- Setup by insured, professional installers is free with every plan.
-- Plans: HomeAware (help button answered 24/7, morning routine check in one key room), HomeProtect (adds routine change alerts, door sensors, fall sensing in one room, voice help and a home safety visit), HomeComplete (adds fall sensing in a second room and a bed sensor).
+- Setup by insured, professional installers is free.
 - Pricing: quoted per home. Call for a quote.
 - MyIntel does not bill insurance or Medicare, and does not replace medical care or 911.
 - For home care companies: MyIntel supplies the sensors, help buttons, staff training and a team dashboard. The care company's staff set up and look after their own clients.
 
 ## Main pages
 
-- [Home](https://www.myintelhome.com/): What MyIntel does and the three plans
+- [Home](https://www.myintelhome.com/): What MyIntel does
 - [For families](https://www.myintelhome.com/families): Helping a parent stay safely at home
-- [Home safety packages](https://www.myintelhome.com/solutions): HomeAware, HomeProtect and HomeComplete compared
 - [Home safety assessments](https://www.myintelhome.com/assessments): Free online home check and professional home safety visits
 - [For care companies](https://www.myintelhome.com/partners): Tools for home care agencies
 - [Where we work](https://www.myintelhome.com/service-area): Cities and counties we serve across metro Denver

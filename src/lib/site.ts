@@ -17,10 +17,12 @@ export const site = {
   referralHref: "mailto:info@myintelhome.com?subject=MyIntel%20for%20care%20companies",
 };
 
+import { showPackages } from "@/lib/flags";
+
 export const nav = [
   { label: "For families", href: "/families" },
   { label: "For care companies", href: "/partners" },
-  { label: "Packages", href: "/solutions" },
+  ...(showPackages ? [{ label: "Packages", href: "/solutions" }] : []),
   { label: "About", href: "/about" },
   { label: "Questions", href: "/faq" },
   { label: "Contact", href: "/contact" },
