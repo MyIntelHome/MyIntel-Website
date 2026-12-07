@@ -352,11 +352,8 @@ section.bg-navy :focus-visible, section.bg-navy-dark :focus-visible, footer :foc
 .day-card { min-width: 0; border-radius: 24px; border: 1px solid #d6dedc; background: #fff; padding: 22px; box-shadow: 0 16px 36px -28px rgba(20, 36, 60, 0.35); }
 .day-time { font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #17658f; }
 .day-title { margin-top: 6px; font-family: var(--font-manrope), sans-serif; font-size: 24px; line-height: 1.25; font-weight: 800; color: #1e3357; }
-.day-says { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; border-radius: 18px 18px 18px 4px; background: #f1eee7; padding: 14px 16px; }
+.day-says { margin-top: 14px; border-radius: 18px 18px 18px 4px; background: #f1eee7; padding: 14px 16px; }
 .day-says p { font-family: var(--font-manrope), sans-serif; font-size: 20px; line-height: 1.4; font-weight: 700; color: #1e3357; }
-.day-listen { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border-radius: 999px; border: 2px solid rgba(30, 51, 87, 0.25); background: #fff; padding: 6px 16px; font-size: 16px; font-weight: 800; color: #1e3357; cursor: pointer; }
-.day-listen:hover { border-color: #1e3357; }
-.day-listen[aria-pressed="true"] { background: #1e3357; border-color: #1e3357; color: #faf8f4; }
 .day-help { display: grid; gap: 12px; margin-top: 16px; }
 .day-help li { display: grid; gap: 6px; justify-items: start; font-size: 18px; line-height: 1.5; color: #55627a; }
 /* Evening and night cards go dark */
@@ -366,12 +363,10 @@ section.bg-navy :focus-visible, section.bg-navy-dark :focus-visible, footer :foc
 .day-evening .day-title, .day-night .day-title { color: #faf8f4; }
 .day-evening .day-says, .day-night .day-says { background: rgba(250, 248, 244, 0.1); }
 .day-evening .day-says p, .day-night .day-says p { color: #faf8f4; }
-.day-evening .day-listen, .day-night .day-listen { border-color: rgba(250, 248, 244, 0.35); background: transparent; color: #faf8f4; }
-.day-evening .day-listen[aria-pressed="true"], .day-night .day-listen[aria-pressed="true"] { background: #faf8f4; color: #101d33; }
 .day-evening .day-help li, .day-night .day-help li { color: rgba(250, 248, 244, 0.85); }
 .day-evening .day-chip-plan, .day-night .day-chip-plan { background: rgba(220, 235, 226, 0.18); color: #dcebe2; }
 .day-evening .day-chip-example, .day-night .day-chip-example { border-color: rgba(250, 248, 244, 0.55); color: rgba(250, 248, 244, 0.9); }
-.day-evening .day-listen:focus-visible, .day-night .day-listen:focus-visible, .day-close :focus-visible { outline-color: #faf8f4; }
+.day-close :focus-visible { outline-color: #faf8f4; }
 .day-close { background: linear-gradient(180deg, #1e3357 0%, #101d33 100%); padding: 8px 0 64px; }
 .day-note { max-width: 48rem; margin-top: 48px; border-top: 1px solid rgba(250, 248, 244, 0.18); padding-top: 20px; font-size: 15px; line-height: 1.6; color: rgba(250, 248, 244, 0.72); }
 @media (min-width: 1024px) {

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { EditorialImage } from "@/components/EditorialImage";
-import { SpeakButton } from "@/components/SpeakButton";
 import { ArrowRight, Check, Droplet, Flame, Footprints, Moon, Pill, Sun, Utensils } from "@/components/icons";
 
 /**
@@ -73,7 +72,6 @@ export function DayWithMyIntel() {
             <h3 className="day-title">{m.title}</h3>
             <div className="day-says">
               <p><span className="sr-only">Example reminder: </span>&ldquo;{m.says}&rdquo;</p>
-              <SpeakButton text={m.says} label={m.title.toLowerCase()} />
             </div>
             <ul className="day-help">{m.help.map(h => <li key={h.text}>
               <span className={`day-chip day-chip-${h.status}`}>{h.status === "plan" && <Check className="h-4 w-4" />}{statusLabel[h.status]}</span>
