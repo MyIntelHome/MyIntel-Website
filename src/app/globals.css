@@ -333,58 +333,61 @@ section.bg-navy :focus-visible, section.bg-navy-dark :focus-visible, footer :foc
 .package-card-body .package-benefits { margin-top: 0; }
 
 
-/* A Day with MyIntel: an example day that moves from morning light to night */
-.day-sky { background: linear-gradient(180deg, #fbf3e3 0%, #faf8f4 22%, #e1eef8 52%, #a9cbe4 74%, #1e3357 100%); padding-top: 56px; }
-.day-legend { display: grid; gap: 12px; font-size: 17px; line-height: 1.5; color: #55627a; }
-.day-legend li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.day-chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 12px; font-size: 14px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
+/* A Day with MyIntel: a compact example day. Cards shift from morning light to night. */
+.day-section { background: linear-gradient(180deg, #fbf3e3 0%, #faf8f4 100%); padding: 64px 0; }
+.day-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 16px; color: #55627a; }
+.day-legend li { display: flex; align-items: center; gap: 8px; }
+.day-chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
 .day-chip-plan { background: #dcebe2; color: #1d4d33; }
 .day-chip-example { border: 1.5px dashed #6b7b96; color: #3d4a61; }
-.day-timeline { position: relative; display: grid; gap: 22px; padding-bottom: 64px; }
-.day-timeline::before { content: ""; position: absolute; top: 8px; bottom: 64px; left: 23px; width: 4px; border-radius: 4px; background: linear-gradient(180deg, #d9a441, #2e96d1 55%, #a9cbe4); }
-.day-moment { position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 16px; align-items: start; }
-.day-node { position: relative; z-index: 1; display: flex; width: 50px; height: 50px; align-items: center; justify-content: center; border-radius: 50%; border: 3px solid #faf8f4; box-shadow: 0 6px 16px -8px rgba(16, 29, 51, 0.5); }
-.day-morning .day-node { background: #d9a441; color: #101d33; }
-.day-midday .day-node { background: #e1eef8; color: #17658f; }
-.day-afternoon .day-node { background: #f3d39a; color: #5c3d0a; }
-.day-evening .day-node { background: #1e3357; color: #faf8f4; }
-.day-night .day-node { background: #101d33; color: #d9a441; }
-.day-card { min-width: 0; border-radius: 24px; border: 1px solid #d6dedc; background: #fff; padding: 22px; box-shadow: 0 16px 36px -28px rgba(20, 36, 60, 0.35); }
-.day-time { font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #17658f; }
-.day-title { margin-top: 6px; font-family: var(--font-manrope), sans-serif; font-size: 24px; line-height: 1.25; font-weight: 800; color: #1e3357; }
-.day-says { margin-top: 14px; border-radius: 18px 18px 18px 4px; background: #f1eee7; padding: 14px 16px; }
-.day-says p { font-family: var(--font-manrope), sans-serif; font-size: 20px; line-height: 1.4; font-weight: 700; color: #1e3357; }
-.day-help { display: grid; gap: 12px; margin-top: 16px; }
-.day-help li { display: grid; gap: 6px; justify-items: start; font-size: 18px; line-height: 1.5; color: #55627a; }
-/* Evening and night cards go dark */
-.day-evening .day-card, .day-night .day-card { border-color: rgba(250, 248, 244, 0.16); background: #172845; }
-.day-night .day-card { background: #101d33; }
+.day-grid { display: grid; gap: 14px; margin-top: 32px; }
+.day-card { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; border-radius: 20px; border: 1px solid #e3e0d8; padding: 18px; }
+.day-head { display: flex; align-items: center; gap: 10px; }
+.day-icon { display: flex; width: 36px; height: 36px; flex: none; align-items: center; justify-content: center; border-radius: 50%; }
+.day-time { font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.day-title { font-family: var(--font-manrope), sans-serif; font-size: 20px; line-height: 1.25; font-weight: 800; color: #1e3357; }
+.day-says { font-size: 17px; line-height: 1.45; font-style: italic; color: #1e3357; }
+.day-help { margin-top: auto; display: grid; gap: 6px; justify-items: start; font-size: 15px; line-height: 1.45; color: #55627a; }
+/* Morning to night */
+.day-morning { background: #fff6e4; }
+.day-morning .day-icon { background: #d9a441; color: #101d33; }
+.day-morning .day-time { color: #8a5a12; }
+.day-midday { background: #fff; }
+.day-midday .day-icon { background: #e1eef8; color: #17658f; }
+.day-midday .day-time { color: #17658f; }
+.day-afternoon { background: #e1eef8; border-color: #cfe0ee; }
+.day-afternoon .day-icon { background: #f3d39a; color: #5c3d0a; }
+.day-afternoon .day-time { color: #17658f; }
+.day-evening, .day-night { border-color: transparent; }
+.day-evening { background: #1e3357; }
+.day-night { background: #101d33; }
+.day-evening .day-icon { background: rgba(250, 248, 244, 0.12); color: #faf8f4; }
+.day-night .day-icon { background: rgba(250, 248, 244, 0.12); color: #d9a441; }
 .day-evening .day-time, .day-night .day-time { color: #d9a441; }
-.day-evening .day-title, .day-night .day-title { color: #faf8f4; }
-.day-evening .day-says, .day-night .day-says { background: rgba(250, 248, 244, 0.1); }
-.day-evening .day-says p, .day-night .day-says p { color: #faf8f4; }
-.day-evening .day-help li, .day-night .day-help li { color: rgba(250, 248, 244, 0.85); }
+.day-evening .day-title, .day-night .day-title, .day-evening .day-says, .day-night .day-says { color: #faf8f4; }
+.day-evening .day-help, .day-night .day-help { color: rgba(250, 248, 244, 0.85); }
 .day-evening .day-chip-plan, .day-night .day-chip-plan { background: rgba(220, 235, 226, 0.18); color: #dcebe2; }
 .day-evening .day-chip-example, .day-night .day-chip-example { border-color: rgba(250, 248, 244, 0.55); color: rgba(250, 248, 244, 0.9); }
+/* Closing panel */
+.day-close { margin-top: 20px; display: grid; gap: 20px; align-items: center; border-radius: 24px; background: linear-gradient(135deg, #1e3357 0%, #101d33 100%); padding: 28px; }
 .day-close :focus-visible { outline-color: #faf8f4; }
-.day-close { background: linear-gradient(180deg, #1e3357 0%, #101d33 100%); padding: 8px 0 64px; }
-.day-note { max-width: 48rem; margin-top: 48px; border-top: 1px solid rgba(250, 248, 244, 0.18); padding-top: 20px; font-size: 15px; line-height: 1.6; color: rgba(250, 248, 244, 0.72); }
+.day-note { margin-top: 16px; max-width: 56rem; font-size: 14px; line-height: 1.55; color: #6b7280; }
+/* Phones: one swipeable row instead of a long stack */
+@media (max-width: 639px) {
+  .day-grid { grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -24px; padding: 0 24px 10px; scroll-padding-inline: 24px; }
+  .day-card { scroll-snap-align: start; animation: none !important; }
+}
+.day-swipe { margin-top: 8px; font-size: 15px; color: #55627a; }
+@media (min-width: 640px) { .day-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .day-swipe { display: none; } }
 @media (min-width: 1024px) {
-  .day-sky { padding-top: 80px; }
-  .day-timeline { gap: 8px; padding-bottom: 96px; }
-  .day-timeline::before { left: 50%; bottom: 96px; transform: translateX(-50%); }
-  .day-moment { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); gap: 0; }
-  .day-node { grid-column: 2; grid-row: 1; justify-self: center; width: 56px; height: 56px; margin-top: 18px; }
-  .day-card { grid-row: 1; padding: 26px 28px; }
-  .day-moment:nth-child(odd) .day-card { grid-column: 1; }
-  .day-moment:nth-child(even) .day-card { grid-column: 3; }
-  .day-moment:not(:first-child) { margin-top: -56px; }
-  .day-close { padding: 32px 0 88px; }
+  .day-section { padding: 88px 0; }
+  .day-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .day-close { grid-template-columns: minmax(0, 1fr) auto; padding: 32px 40px; }
 }
 /* Cards ease in as they scroll into view, where the browser supports it. Content is fully visible otherwise. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .day-card, .day-node { animation: day-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .day-card { animation: day-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
   }
 }
-@keyframes day-rise { from { opacity: 0.25; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes day-rise { from { opacity: 0.25; transform: translateY(20px); } to { opacity: 1; transform: none; } }
