@@ -6,10 +6,13 @@ export function CtaBand({
   title = "Stay in the home you love.",
   body = "Take a free home check. See what may need a closer look. You can choose what to do next.",
   primary = "home-check",
+  secondary,
 }: {
   title?: string;
   body?: string;
   primary?: "home-check" | "contact";
+  /** Replaces the default "Talk about a system" second button. */
+  secondary?: { label: string; href: string };
 }) {
   return (
     <section className="relative overflow-hidden bg-navy-dark">
@@ -37,7 +40,7 @@ export function CtaBand({
             Start a free home check
             <ArrowRight className="h-5 w-5" />
           </a>
-          {primary === "home-check" && <Link href="/contact" className="btn-light">Talk about a system <ArrowRight className="h-5 w-5" /></Link>}
+          {primary === "home-check" && <Link href={secondary?.href ?? "/contact"} className="btn-light">{secondary?.label ?? "Talk about a system"} <ArrowRight className="h-5 w-5" /></Link>}
         </div>
         <p className="mt-5 text-sm text-cream/75">
           Prefer to talk?{" "}

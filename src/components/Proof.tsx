@@ -1,14 +1,15 @@
-import type { ComponentType, SVGProps } from "react";
+import type { ComponentType, ReactNode, SVGProps } from "react";
 import { fallStats, trust } from "@/lib/site";
 import { Activity, Bell, ClipboardCheck, EyeOff, Home, Moon, ShieldCheck, Sparkles, Wrench, DoorOpen, ShowerHead } from "@/components/icons";
 
 const trustIcons = { monitoring: Bell, ots: ShieldCheck, cameras: EyeOff, installers: Wrench } as const;
 
-export function TrustRow({ title = "Who is looking out for you.", eyebrow = "Why families trust us", tint = false }: { title?: string; eyebrow?: string; tint?: boolean }) {
+export function TrustRow({ title = "Who is looking out for you.", eyebrow = "Why families trust us", tint = false, children }: { title?: string; eyebrow?: string; tint?: boolean; children?: ReactNode }) {
   return <section className={`story-section ${tint ? "story-tint" : ""}`} aria-labelledby="trust-title">
     <div className="container-x">
       <p className="eyebrow">{eyebrow}</p><h2 id="trust-title" className="story-title mt-4 max-w-3xl">{title}</h2>
       <ul className="trust-grid mt-10">{trust.map(t => { const Icon = trustIcons[t.key as keyof typeof trustIcons]; return <li key={t.key}><span className="trust-icon"><Icon className="h-6 w-6" /></span><h3>{t.title}</h3><p>{t.body}</p></li>; })}</ul>
+      {children}
     </div>
   </section>;
 }

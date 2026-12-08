@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
-import { ArrowRight, Droplet, Flame, Footprints, Moon, Pill, Sun, Utensils } from "@/components/icons";
+import { Droplet, Flame, Footprints, Moon, Pill, Sun, Utensils } from "@/components/icons";
 
 /**
  * "A Day with MyIntel": an example day, morning to night, as an open timeline.
@@ -27,7 +26,7 @@ export function DayWithMyIntel() {
       <div className="max-w-3xl">
         <p className="eyebrow">An example day</p>
         <h2 id="day-with-title" className="story-title mt-4">A day with MyIntel.</h2>
-        <p className="story-lead mt-4">From morning to bedtime, personalized reminders and smart home technology help keep the day simple and family connected.</p>
+        <p className="story-lead mt-4">Here is what an ordinary day could look like for your parent, and how family stays in the loop.</p>
       </div>
 
       <ol className="day-line" aria-label="An example day, from morning to night" tabIndex={0}>
@@ -41,13 +40,6 @@ export function DayWithMyIntel() {
       </ol>
       <p className="day-swipe" aria-hidden="true">Swipe to see the whole day &rarr;</p>
 
-      <div className="day-close">
-        <div>
-          <p className="font-display text-2xl font-extrabold leading-tight text-cream sm:text-3xl">Your home. Your routine. Your independence.</p>
-          <p className="mt-2 text-lg text-cream/85">Technology should adapt to you, not the other way around.</p>
-        </div>
-        <Link href="/contact" className="btn-light">Discover your personalized MyIntel solution <ArrowRight className="h-5 w-5" /></Link>
-      </div>
       <p className="day-note">This is an example, not a list of what every home gets. Features depend on how your system is set up and what is available in your area. Sensors notice activity in the home. They do not confirm that medicine was taken or a meal was eaten, and they do not diagnose any health condition. No system can prevent every fall.</p>
     </div>
   </section>;

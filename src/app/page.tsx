@@ -6,19 +6,21 @@ import { site } from "@/lib/site";
 import { showPackages } from "@/lib/flags";
 import { EditorialHero } from "@/components/EditorialHero";
 import { EditorialImage } from "@/components/EditorialImage";
-import { AudiencePaths } from "@/components/AudiencePaths";
 import { CtaBand } from "@/components/CtaBand";
 import { DayWithMyIntel } from "@/components/DayWithMyIntel";
-import { FallStats, RoutineInsight, Steps, TrustRow } from "@/components/Proof";
+import { TrustRow } from "@/components/Proof";
 import { Activity, ArrowRight, Bell, Check, ClipboardCheck, DoorOpen, Home, Moon, Phone, PersonStanding, Sparkles, Wrench } from "@/components/icons";
 
-const offer = [
-  { title: "We find the risks.", body: "A licensed occupational therapist walks the home with you and points out what could cause a fall, like loose rugs, dark stairs or a hard-to-reach shower." },
-  { title: "We notice when something changes.", body: "Small sensors learn their usual day, like when they get up and move around. If something is different, you hear about it early, before a small problem becomes a big one." },
-  { title: "Someone is always there.", body: "Press the help button any time, day or night, and a trained person answers. Family gets the updates you choose." },
-];
+/**
+ * Homepage, kept deliberately short. Written for two readers: adult children of older adults,
+ * and home care companies. Each gets one panel and one link to its own page.
+ */
+export const metadata: Metadata = pageMeta({ path: "/", absoluteTitle: true, title: "MyIntel | Help Seniors Stay Safely at Home in Denver", description: "MyIntel helps older adults in the Denver area stay safely at home and keeps family in the loop. Free online home check, home safety visits by licensed occupational therapists, and tools for home care companies." });
 
-export const metadata: Metadata = pageMeta({ path: "/", absoluteTitle: true, title: "MyIntel | Help Seniors Stay Safely at Home in Denver", description: "MyIntel helps older adults in the Denver area stay safely at home. We check the home for fall risks, set up simple sensors and a help button for free, notice when the daily routine changes, and a real person answers the help button 24/7." });
+const audiences = [
+  { label: "For families", title: "Know they are okay, from wherever you are.", image: "/photos/editorial/family-connection.png", alt: "Father and adult daughter laughing over a photo album at the kitchen table", points: ["A licensed occupational therapist checks the home for fall risks", "Simple sensors notice when the day looks different. No cameras.", "Your parent chooses who gets updates"], href: "/families", link: "How MyIntel helps families" },
+  { label: "For care companies", title: "Know what happens between visits.", image: "/photos/app-nightstand.jpg", alt: "Phone on a nightstand showing a MyIntel list of residents and recent alerts, with a sensor on the wall", points: ["One dashboard for every client", "A heads-up when a client's routine changes", "Equipment, training and support for your team"], href: "/partners", link: "MyIntel for care companies" },
+];
 
 type Feature = { icon: ComponentType<SVGProps<SVGSVGElement>>; text: string };
 const plans: { id: string; name: string; tag: string; bestFor: string; base?: string; features: Feature[]; devices: number }[] = [
@@ -43,26 +45,26 @@ const plans: { id: string; name: string; tag: string; bestFor: string; base?: st
 
 export default function HomePage() {
   return <>
-    <EditorialHero eyebrow="Aging in place in Denver" title={<>Stay in the <span className="text-blue">home you love</span>.</>} body="MyIntel helps older adults live safely at home and lets family know when something is wrong. We check the home for fall risks, set up simple sensors that notice when the day looks different, and a real person answers the help button 24/7." image="/photos/stories/coming-home.webp" alt="Older woman coming home from a walk with her dog.">
+    <EditorialHero eyebrow="Aging in place in Denver" title={<><span className="block text-balance">Peace of mind for you.</span><span className="block text-balance text-blue">Independence for them.</span></>} body="MyIntel helps older adults stay safely in their own homes and lets family know when something looks different. For families in the Denver area and the home care companies that serve them." image="/photos/stories/coming-home.webp" alt="Older woman coming home from a walk with her dog.">
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
         <a href={site.homeCheckUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Start a free home check <ArrowRight className="h-5 w-5" /></a>
-        <Link href="/contact" className="btn-outline">Talk about a system <ArrowRight className="h-5 w-5" /></Link>
+        <Link href="/partners" className="btn-outline">For care companies <ArrowRight className="h-5 w-5" /></Link>
       </div>
-      <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-lg font-bold text-navy">{["Free setup", "No cameras", "Help answered 24/7"].map(t => <li key={t} className="flex items-center gap-2"><Check className="h-5 w-5 text-blue" />{t}</li>)}</ul>
     </EditorialHero>
 
-    <FallStats />
-
-    <section className="story-section" aria-labelledby="what-we-do">
-      <div className="container-x story-split">
-        <figure className="m-0"><EditorialImage src="/photos/care-network.jpg" alt="Illustration of a home with sensors in each room, connected to a daughter's phone, a nurse's laptop and a son's tablet." fit="contain" className="aspect-[16/9] rounded-[2rem]" /></figure>
-        <div><p className="eyebrow">What MyIntel does</p><h2 id="what-we-do" className="story-title mt-4">Three things that keep someone safe at home.</h2>
-          <ol className="mt-8 space-y-7">{offer.map((o, i) => <li key={o.title} className="flex gap-5"><span className="step-number shrink-0">{i + 1}</span><div><h3 className="font-display text-2xl font-extrabold text-navy">{o.title}</h3><p className="mt-2 text-lg leading-relaxed text-clay">{o.body}</p></div></li>)}</ol>
-        </div>
+    <section className="story-section story-tint" aria-labelledby="who-title">
+      <div className="container-x">
+        <p className="eyebrow">Who we help</p>
+        <h2 id="who-title" className="story-title mt-4">For families and the care teams who help them.</h2>
+        <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">{audiences.map(a => <article key={a.label}>
+          <EditorialImage src={a.image} alt={a.alt} fit="cover" className="aspect-[16/10] rounded-3xl" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <p className="mt-6 text-base font-bold uppercase tracking-wider text-blue-dark">{a.label}</p>
+          <h3 className="mt-2 font-display text-3xl font-extrabold leading-tight text-navy">{a.title}</h3>
+          <ul className="mt-5 space-y-3">{a.points.map(pt => <li key={pt} className="flex gap-3 text-lg leading-relaxed text-clay"><Check className="mt-1 h-5 w-5 shrink-0 text-blue" aria-hidden="true" />{pt}</li>)}</ul>
+          <Link href={a.href} className="story-link mt-5">{a.link} <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
+        </article>)}</div>
       </div>
     </section>
-
-    <RoutineInsight tint />
 
     <DayWithMyIntel />
 
@@ -78,14 +80,10 @@ export default function HomePage() {
       <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><p className="text-lg text-navy">Prices are being finalized. Call <a href={site.phoneHref} className="font-bold underline underline-offset-4">{site.phone}</a> for a quote for your home.</p><Link href="/solutions" className="story-link">Compare plans in detail <ArrowRight aria-hidden="true" className="h-5 w-5" /></Link></div>
     </section>}
 
-    <Steps tint />
+    <TrustRow eyebrow="Why families and care teams trust us" title="Who is looking out for them.">
+      <figure className="trust-quote"><blockquote>&ldquo;The system has given us so much peace of mind.&rdquo;</blockquote><figcaption>Alice Koehn <span>MyIntel client</span></figcaption></figure>
+    </TrustRow>
 
-    <AudiencePaths />
-
-    <TrustRow tint />
-
-    <section className="story-quote-section"><figure className="container-x m-auto"><blockquote className="max-w-4xl font-display text-3xl font-semibold leading-snug text-navy sm:text-4xl">&ldquo;The system has given us so much peace of mind.&rdquo;</blockquote><figcaption className="mt-6 text-lg font-bold text-navy">Alice Koehn <span className="ml-2 font-normal text-clay">MyIntel client</span></figcaption></figure></section>
-
-    <CtaBand title="Not sure where to start?" body="Take our free home check. Pick your rooms, answer a few short questions and see what may need a closer look." />
+    <CtaBand title="Start with a free home check." body="Pick the rooms, answer a few short questions and see what may need a closer look. Run a care company? Let's talk about your team." secondary={{ label: "For care companies", href: "/partners" }} />
   </>;
 }
