@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { organizationLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
+import { FreeCallPopup } from "@/components/FreeCallPopup";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -49,6 +50,7 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <Footer />
+        <FreeCallPopup />
         <Analytics />
       </body>
     </html>

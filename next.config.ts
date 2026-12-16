@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
       { source: "/visual-review", destination: "/solutions", permanent: true },
       // Packages are hidden for now (src/lib/flags.ts). Temporary, so it can come back.
       ...(showPackages ? [] : [{ source: "/solutions", destination: "/", permanent: false }]),
+      // Short link for mailers and QR codes: opens the free call pop-up and tags the visit.
+      { source: "/start", destination: "/?call=1&utm_source=mailer&utm_medium=print", permanent: false },
     ];
   },
 };
