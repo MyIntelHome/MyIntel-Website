@@ -18,7 +18,7 @@ import { Activity, ArrowRight, Bell, Check, ClipboardCheck, DoorOpen, Home, Moon
 export const metadata: Metadata = pageMeta({ path: "/", absoluteTitle: true, title: "MyIntel | Help Seniors Stay Safely at Home in Denver", description: "MyIntel helps older adults in the Denver area stay safely at home and keeps family in the loop. Free online home check, home safety visits by licensed occupational therapists, and tools for home care companies." });
 
 const audiences = [
-  { label: "For families", title: "Know they are okay, from wherever you are.", image: "/photos/editorial/family-connection.png", alt: "Father and adult daughter laughing over a photo album at the kitchen table", points: ["A licensed occupational therapist checks the home for fall risks", "Simple sensors notice when the day looks different. No cameras.", "Your parent chooses who gets updates"], href: "/families", link: "How MyIntel helps families" },
+  { label: "For families", title: "Know they are okay, from wherever you are.", image: "/photos/editorial/family-connection.png", alt: "Father and adult daughter laughing over a photo album at the kitchen table", points: ["A licensed occupational therapist checks the home for fall risks", "Fall sensors alert you if they fall. No cameras, nothing to wear.", "Your parent chooses who gets updates"], href: "/families", link: "How MyIntel helps families" },
   { label: "For care companies", title: "Know what happens between visits.", image: "/photos/app-nightstand.jpg", alt: "Phone on a nightstand showing a MyIntel list of residents and recent alerts, with a sensor on the wall", points: ["One dashboard for every client", "A heads-up when a client's routine changes", "Equipment, training and support for your team"], href: "/partners", link: "MyIntel for care companies" },
 ];
 
@@ -45,7 +45,7 @@ const plans: { id: string; name: string; tag: string; bestFor: string; base?: st
 
 export default function HomePage() {
   return <>
-    <EditorialHero eyebrow="Aging in place in Denver" title={<><span className="block text-balance">Peace of mind for you.</span><span className="block text-balance text-blue">Independence for them.</span></>} body="MyIntel helps older adults stay safely in their own homes and lets family know when something looks different. For families in the Denver area and the home care companies that serve them." image="/photos/stories/coming-home.webp" alt="Older woman coming home from a walk with her dog.">
+    <EditorialHero eyebrow="Aging in place in Denver" title={<><span className="block text-balance">Peace of mind for you.</span><span className="block text-balance text-blue">Independence for them.</span></>} body="MyIntel helps older adults stay safely in their own homes and lets family know if they fall. For families in the Denver area and the home care companies that serve them." image="/photos/stories/coming-home.webp" alt="Older woman coming home from a walk with her dog.">
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
         <a href={site.homeCheckUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Start a free home check <ArrowRight className="h-5 w-5" /></a>
         <Link href="/partners" className="btn-outline">For care companies <ArrowRight className="h-5 w-5" /></Link>

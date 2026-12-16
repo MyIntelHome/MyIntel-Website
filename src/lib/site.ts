@@ -3,7 +3,7 @@ export const site = {
   legalName: "MyIntel Co.",
   tagline: "Stay in the home you love",
   description:
-    "MyIntel helps older adults in the Denver area stay safely at home. We check the home for fall risks, set up simple sensors and a help button for free, notice when the daily routine changes, and a real person answers the help button 24/7.",
+    "MyIntel helps older adults in the Denver area stay safely at home. We check the home for fall risks and set up fall sensors with no cameras and nothing to wear. If a fall is detected, the family members or caregivers you choose get an alert.",
   url: "https://www.myintelhome.com",
   phone: "(720) 989-1123",
   phoneHref: "tel:+17209891123",
@@ -37,7 +37,7 @@ export const footerNav = [
 
 // Claims we can stand behind. Keep every line true: they appear on several pages.
 export const trust = [
-  { key: "monitoring", title: "Help answered 24/7", body: "Press the help button and a trained person at a UL-listed response center answers, day or night." },
+  { key: "monitoring", title: "Alerts go to people you choose", body: "If a fall sensor detects a fall, the family members or caregivers you set up get an alert on their phone." },
   { key: "ots", title: "Licensed, insured OTs", body: "Home safety visits are done by licensed, insured occupational therapists with CAPS certification." },
   { key: "cameras", title: "No cameras", body: "Sensors notice movement, not faces. Nobody can see into the home." },
   { key: "installers", title: "Insured professionals", body: "Every system is set up by insured, professional installers who show you how it works. We check back after." },

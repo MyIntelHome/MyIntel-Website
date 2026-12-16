@@ -1,23 +1,20 @@
 import type { ComponentType, SVGProps } from "react";
-import { Droplet, Flame, Footprints, Moon, Pill, Sun, Utensils } from "@/components/icons";
+import { Activity, Home, Moon, Sun } from "@/components/icons";
 
 /**
  * "A Day with MyIntel": an example day, morning to night, as an open timeline.
- * Everything here is illustrative (packages are hidden for now, see lib/flags.ts), and the note says so.
- * Sensors notice activity only: never say they confirm a pill was taken, a meal was eaten or anything about health.
+ * Shows only what the fall sensors we offer now can do: morning updates, which room is in use, fall alerts, bedtime.
+ * Spoken reminders, stove shutoff and the 24/7 help button belong to systems coming later (see git history before Dec 16, 2026).
+ * Never say the sensors confirm medicine, meals or anything about health.
  */
 type Phase = "morning" | "midday" | "afternoon" | "evening" | "night";
 type Moment = { time: string; phase: Phase; icon: ComponentType<SVGProps<SVGSVGElement>>; title: string; says: string; help: string };
 
 const moments: Moment[] = [
-  { time: "8:00 AM", phase: "morning", icon: Sun, title: "A brighter morning", says: "Good morning! It's time for breakfast.", help: "Sensors notice the usual start to the day, so family hears if the morning looks different." },
-  { time: "9:00 AM", phase: "morning", icon: Pill, title: "Medication support", says: "It's time for your morning medication.", help: "A spoken reminder on your schedule." },
-  { time: "10:30 AM", phase: "midday", icon: Droplet, title: "Stay hydrated", says: "Remember to drink a glass of water.", help: "Gentle reminders for healthy habits." },
-  { time: "12:00 PM", phase: "midday", icon: Utensils, title: "Time for lunch", says: "It's time to enjoy some lunch.", help: "Meal reminders at times that suit you." },
-  { time: "3:00 PM", phase: "afternoon", icon: Footprints, title: "Keep moving", says: "If you're able, take a short walk or stretch.", help: "Encouragement set to your own abilities." },
-  { time: "5:30 PM", phase: "afternoon", icon: Flame, title: "A safer dinner", says: "It's time to start thinking about dinner.", help: "A stove that can turn itself off if it is left on." },
-  { time: "8:00 PM", phase: "evening", icon: Pill, title: "Evening medication", says: "This is your evening medication reminder.", help: "Reminders that keep a steady routine." },
-  { time: "10:00 PM", phase: "night", icon: Moon, title: "Rest comfortably", says: "It's time to get ready for bed.", help: "Family can hear about extra bathroom trips at night." },
+  { time: "8:00 AM", phase: "morning", icon: Sun, title: "Up and about", says: "Mom is up and moving.", help: "A simple morning update, so you know she is okay without having to call." },
+  { time: "12:30 PM", phase: "midday", icon: Home, title: "Going about her day", says: "Mom is in the kitchen.", help: "See which room is in use. Your parent decides who can see this." },
+  { time: "3:00 PM", phase: "afternoon", icon: Activity, title: "A fall in the living room", says: "Fall detected in the living room.", help: "You and the caregivers you chose get an alert on your phone, even if she cannot reach hers." },
+  { time: "10:00 PM", phase: "night", icon: Moon, title: "Settled for the night", says: "Mom went to bed.", help: "Nothing to wear, nothing to charge and no cameras anywhere." },
 ];
 
 export function DayWithMyIntel() {
@@ -34,13 +31,13 @@ export function DayWithMyIntel() {
           <span className="day-node" aria-hidden="true"><m.icon className="h-5 w-5" /></span>
           <p className="day-time"><time>{m.time}</time></p>
           <h3 className="day-title">{m.title}</h3>
-          <p className="day-says"><span className="sr-only">Example reminder: </span>&ldquo;{m.says}&rdquo;</p>
+          <p className="day-says"><span className="sr-only">Example update on your phone: </span>&ldquo;{m.says}&rdquo;</p>
           <p className="day-help">{m.help}</p>
         </li>)}
       </ol>
       <p className="day-swipe" aria-hidden="true">Swipe to see the whole day &rarr;</p>
 
-      <p className="day-note">This is an example, not a list of what every home gets. Features depend on how your system is set up and what is available in your area. Sensors notice activity in the home. They do not confirm that medicine was taken or a meal was eaten, and they do not diagnose any health condition. No system can prevent every fall.</p>
+      <p className="day-note">This is an example. What you see depends on the sensors in the home and how they are set up. Sensors notice movement, rest and falls in the rooms where they are placed. They do not diagnose any health condition, and no system can find every fall. Spoken reminders and a help button answered 24/7 are coming soon.</p>
     </div>
   </section>;
 }

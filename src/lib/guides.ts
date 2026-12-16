@@ -97,7 +97,7 @@ export const guides: Guide[] = [
       {
         heading: "How MyIntel does it",
         paragraphs: [
-          "A MyIntel system can include a help button answered 24/7 by a trained person at a UL-listed response center, fall sensing in key rooms and sensors that learn the usual day and notice when it changes. There are no cameras. No system can promise to catch every fall, which is why we use more than one way to get help.",
+          "MyIntel sets up fall sensors in key rooms that send an alert to the family members or caregivers you choose. There are no cameras and nothing to wear. A help button answered 24/7 by a trained person at a UL-listed response center is coming soon. No system can promise to catch every fall, which is why we use more than one way to get help.",
         ],
       },
     ],
@@ -146,12 +146,12 @@ export const guides: Guide[] = [
       {
         heading: "5. Make the plan together",
         paragraphs: [
-          "Your parent should help choose what changes and who gets updates. People stick with a plan they helped make. MyIntel can help with the home safety visit, setup and a help button answered 24/7 in the Denver metro area, and family can get updates wherever they live.",
+          "Your parent should help choose what changes and who gets updates. People stick with a plan they helped make. MyIntel can help with the home safety visit and fall sensors in the Denver metro area, and family can get alerts wherever they live.",
         ],
       },
     ],
     faqs: [
-      { q: "What if I live far from my parent?", a: "That is common. Choose help that does not depend on you being nearby: a help button answered 24/7, sensors that send updates to your phone and a local team for setup and visits." },
+      { q: "What if I live far from my parent?", a: "That is common. Choose help that does not depend on you being nearby: fall sensors that send alerts to your phone, a medical alert button if they will wear one, and a local team for setup and visits." },
       { q: "How do I bring this up without upsetting my parent?", a: "Lead with what they want, which is usually to stay in their own home. Frame safety changes as the way to make that happen, and let them make the choices." },
       { q: "Does MyIntel work outside Denver?", a: "We set up homes and do home safety visits in the Denver metro area. Our free online home check works anywhere." },
     ],
@@ -245,7 +245,7 @@ export const guides: Guide[] = [
       {
         heading: "How MyIntel can help",
         paragraphs: [
-          "MyIntel helps older adults in the Denver metro area stay safely at home. A licensed occupational therapist can check the home for fall risks, we set up sensors and a help button for free, the sensors learn the usual day and notice when something changes, and a trained person answers the help button 24/7.",
+          "MyIntel helps older adults in the Denver metro area stay safely at home. A licensed occupational therapist can check the home for fall risks, and we set up fall sensors with no cameras and nothing to wear. If a fall is detected, the family members or caregivers you choose get an alert on their phone. A help button answered 24/7 is coming soon.",
         ],
       },
     ],

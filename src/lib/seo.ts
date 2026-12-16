@@ -40,7 +40,7 @@ export const organizationLd = {
         { "@type": "AdministrativeArea", name: "Denver metro area, Colorado" },
         ...serviceCities.map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "State", name: "Colorado" } })),
       ],
-      knowsAbout: ["Aging in place", "Home safety for older adults", "Fall prevention", "Home safety assessments", "Medical alert help buttons", "Fall detection sensors"],
+      knowsAbout: ["Aging in place", "Home safety for older adults", "Fall prevention", "Home safety assessments", "Fall detection sensors"],
       sameAs: [site.facebookUrl, "https://www.linkedin.com/company/myintel-co/"],
     },
     {

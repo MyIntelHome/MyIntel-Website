@@ -19,7 +19,7 @@ import { Activity, ArrowRight, Check, ClipboardCheck, Close, Heart, Home, MapPin
  */
 
 // A real offer only. Example: "Founding families save 20% on sensors". Leave null for none.
-const OFFER: string | null = null;
+const OFFER: string | null = "25% off setup, sensors and monthly service";
 
 const AUTO_PATHS = ["/", "/families", "/assessments", "/about", "/faq", "/service-area"];
 const SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
@@ -75,6 +75,7 @@ export function FreeCallPopup() {
   const open = useCallback((how: string) => {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
+    try { sessionStorage.setItem(STORE_KEY, "shown"); } catch {}
     dialog.showModal();
     track("Free call opened", { how });
   }, []);
@@ -116,9 +117,12 @@ export function FreeCallPopup() {
     const fire = (how: string) => {
       if (done) return;
       done = true;
-      try { sessionStorage.setItem(STORE_KEY, "shown"); } catch {}
-      open(how);
       cleanup();
+      // Check again: it may have been opened, closed or sent since this page loaded.
+      const now = readStore();
+      try { if (sessionStorage.getItem(STORE_KEY)) return; } catch {}
+      if (now.sent || (now.snoozedAt && Date.now() - now.snoozedAt < SNOOZE_MS)) return;
+      open(how);
     };
     const timer = window.setTimeout(() => fire("timer"), 30000);
     // Ignore scrolling for the first few seconds: page changes can carry over the old scroll position.
