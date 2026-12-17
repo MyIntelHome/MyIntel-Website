@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMeta({ path: "/", absoluteTitle: true, tit
 
 const audiences = [
   { label: "For families", title: "Know they are okay, from wherever you are.", image: "/photos/editorial/family-connection.png", alt: "Father and adult daughter laughing over a photo album at the kitchen table", points: ["A licensed occupational therapist checks the home for fall risks", "Fall sensors alert you if they fall. No cameras, nothing to wear.", "Your parent chooses who gets updates"], href: "/families", link: "How MyIntel helps families" },
-  { label: "For care companies", title: "Know what happens between visits.", image: "/photos/app-nightstand.jpg", alt: "Phone on a nightstand showing a MyIntel list of residents and recent alerts, with a sensor on the wall", points: ["One dashboard for every client", "A heads-up when a client's routine changes", "Equipment, training and support for your team"], href: "/partners", link: "MyIntel for care companies" },
+  { label: "For care companies", title: "Know what happens between visits.", image: "/photos/app-nightstand.jpg", alt: "Phone on a nightstand showing a MyIntel list of residents and recent alerts, with a sensor on the wall", points: ["Fall alerts sent to the staff you choose", "Sensors, training and support for your team", "Coming soon: one dashboard for every client"], href: "/partners", link: "MyIntel for care companies" },
 ];
 
 type Feature = { icon: ComponentType<SVGProps<SVGSVGElement>>; text: string };

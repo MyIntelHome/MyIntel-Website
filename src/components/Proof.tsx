@@ -53,11 +53,11 @@ const flags = [
 export function RoutineInsight({ tint = false, audience = "family" }: { tint?: boolean; audience?: "family" | "pro" }) {
   return <section className={`story-section ${tint ? "story-tint" : ""}`} aria-labelledby="routine-title">
     <div className="container-x story-split">
-      <div><p className="eyebrow">More than a help button</p><h2 id="routine-title" className="story-title mt-4">{audience === "pro" ? "It learns each routine. It flags what changed." : "It learns their usual day. It notices when something changes."}</h2>
-        <p className="story-lead mt-5">{audience === "pro" ? "Sensors around the home pick up everyday activity. Our AI learns each client’s normal day, then flags changes that can be early signs of a problem." : "Small sensors notice everyday movement, like getting up, opening doors and going to bed. Over time they learn what a usual day looks like, and notice when something is different. Changes like these can be early signs that something needs attention."}</p>
-        <p className="story-lead mt-5">{audience === "pro" ? "Flags show up in your team's dashboard, so you know which clients need a call today." : "When something looks off, our team and the family members you choose get a heads up."}</p>
+      <div><p className="eyebrow">{audience === "pro" ? "Coming soon" : "More than a help button"}</p><h2 id="routine-title" className="story-title mt-4">{audience === "pro" ? "It learns each routine. It flags what changed." : "It learns their usual day. It notices when something changes."}</h2>
+        <p className="story-lead mt-5">{audience === "pro" ? "Coming soon: sensors around the home will pick up everyday activity. Our AI will learn each client’s normal day, then flag changes that can be early signs of a problem." : "Small sensors notice everyday movement, like getting up, opening doors and going to bed. Over time they learn what a usual day looks like, and notice when something is different. Changes like these can be early signs that something needs attention."}</p>
+        <p className="story-lead mt-5">{audience === "pro" ? "Flags will show up in your team's dashboard, so you know which clients need a call today." : "When something looks off, our team and the family members you choose get a heads up."}</p>
       </div>
-      <div className="routine-card"><p className="text-base font-extrabold uppercase tracking-wider text-blue">{audience === "pro" ? "Changes we can flag" : "Changes it can notice"}</p>
+      <div className="routine-card"><p className="text-base font-extrabold uppercase tracking-wider text-blue">{audience === "pro" ? "Changes it will flag" : "Changes it can notice"}</p>
         <ul className="mt-5 space-y-4">{flags.map(f => <li key={f.text} className="flex items-center gap-4"><span className="trust-icon shrink-0"><f.icon className="h-6 w-6" /></span><span className="text-lg font-bold leading-snug text-navy">{f.text}</span></li>)}</ul>
         <p className="mt-6 text-base leading-relaxed text-clay">What we can see depends on the sensors in the home. Sleep details need a bed sensor.</p>
       </div>
