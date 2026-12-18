@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { footerNav, site } from "@/lib/site";
 import { LogoLockup } from "@/components/Logo";
-import { Facebook, Mail, MapPin, Phone } from "@/components/icons";
+import { Calendar, Facebook, Mail, MapPin, Phone } from "@/components/icons";
 
 export function Footer() {
   return (
@@ -50,6 +50,17 @@ export function Footer() {
               >
                 <Mail className="h-5 w-5 shrink-0 text-gold" />
                 {site.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-cream/85 transition-colors hover:text-cream"
+              >
+                <Calendar className="h-5 w-5 shrink-0 text-gold" />
+                Book a video call
               </a>
             </li>
             <li className="flex items-start gap-3 text-cream/85">

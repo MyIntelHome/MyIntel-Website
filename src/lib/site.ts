@@ -10,6 +10,8 @@ export const site = {
   email: "info@myintelhome.com",
   emailHref: "mailto:info@myintelhome.com",
   homeCheckUrl: "https://homecheck.myintelhome.com",
+  // Google Calendar booking page: 30 minutes, Google Meet.
+  bookingUrl: "https://calendar.app.google/q9hKR4TB6rDQNyPP9",
   // Build-time public URL. Configure Preview first. Production needs Austin's approval.
   websiteInquiryUrl: process.env.NEXT_PUBLIC_WEBSITE_INQUIRY_URL || "",
   facebookUrl: "https://www.facebook.com/profile.php?id=61572203865392",

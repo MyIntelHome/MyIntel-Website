@@ -281,8 +281,9 @@ export function FreeCallPopup() {
       {step === "done" && <div role="status">
         <span className="fc-badge" aria-hidden="true"><Check className="h-7 w-7" /></span>
         <h2 id="fc-title" className="fc-title">Thanks{firstName ? `, ${firstName}` : ""}. We will call you soon.</h2>
-        <p className="fc-lead">Expect a call within one business day. While you wait, you can start the free home check. It walks you through each room and shows what may need a closer look.</p>
-        <a href={site.homeCheckUrl} className="btn-primary fc-submit">Start the free home check</a>
+        <p className="fc-lead">Expect a call within one business day. Would you rather choose the time? Book a 30-minute video call instead.</p>
+        <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-primary fc-submit" onClick={() => track("Booking opened", { from: "free call" })}>Pick a time</a>
+        <p className="fc-aside">While you wait, you can also <a href={site.homeCheckUrl}>start the free home check</a>.</p>
         <div className="fc-row"><button type="button" className="fc-back" onClick={close}>Close</button></div>
       </div>}
     </div>

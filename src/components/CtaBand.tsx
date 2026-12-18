@@ -46,6 +46,10 @@ export function CtaBand({
           Prefer to talk?{" "}
           <a href={site.phoneHref} className="font-bold text-cream underline underline-offset-4">
             Call {site.phone}
+          </a>{" "}
+          or{" "}
+          <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-cream underline underline-offset-4">
+            book a video call
           </a>
         </p>
       </div>
