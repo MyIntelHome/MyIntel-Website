@@ -37,7 +37,7 @@ export function Steps({ title = "How MyIntel works.", eyebrow = "Four simple ste
   return <section className={`story-section ${tint ? "story-tint" : ""}`} aria-labelledby="steps-title">
     <div className="container-x">
       <div className="max-w-3xl"><p className="eyebrow">{eyebrow}</p><h2 id="steps-title" className="story-title mt-4">{title}</h2>{intro && <p className="story-lead mt-5">{intro}</p>}</div>
-      <ol className="step-grid mt-10">{steps.map((s, i) => <li key={s.title}><div className="step-top"><span className="step-number">{i + 1}</span><s.icon className="h-7 w-7 text-blue" /></div><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol>
+      <ol className={`step-grid mt-10 ${steps.length === 3 ? "step-grid-3" : ""}`}>{steps.map((s, i) => <li key={s.title}><div className="step-top"><span className="step-number">{i + 1}</span><s.icon className="h-7 w-7 text-blue" /></div><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol>
     </div>
   </section>;
 }

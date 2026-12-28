@@ -14,7 +14,7 @@ const moments: Moment[] = [
   { time: "8:00 AM", phase: "morning", icon: Sun, title: "Up and about", says: "Mom is up and moving.", help: "A simple morning update, so you know she is okay without having to call." },
   { time: "12:30 PM", phase: "midday", icon: Home, title: "Going about her day", says: "Mom is in the kitchen.", help: "See which room is in use. Your parent decides who can see this." },
   { time: "3:00 PM", phase: "afternoon", icon: Activity, title: "A fall in the living room", says: "Fall detected in the living room.", help: "You and the caregivers you chose get an alert on your phone, even if she cannot reach hers." },
-  { time: "10:00 PM", phase: "night", icon: Moon, title: "Settled for the night", says: "Mom went to bed.", help: "Nothing to wear, nothing to charge and no cameras anywhere." },
+  { time: "10:00 PM", phase: "night", icon: Moon, title: "Settled for the night", says: "Mom went to bed.", help: "Nothing to wear, nothing to charge and no cameras inside." },
 ];
 
 export function DayWithMyIntel() {

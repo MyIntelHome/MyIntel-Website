@@ -5,19 +5,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, site } from "@/lib/site";
 import { Logo } from "@/components/Logo";
-import { Close, Menu } from "@/components/icons";
+import { Close, MapPin, Menu, Phone } from "@/components/icons";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  // Match the action to the visitor's intent on plan and family pages.
+  // Care companies talk to our team. Everyone else asks for a visit.
   const cta = pathname === "/partners"
-    ? { href: "#partnership-contact", label: "Talk to our team", external: false }
-    : pathname === "/solutions" || pathname === "/families"
-    ? { href: "/contact", label: "Talk about a system", external: false }
-    : { href: site.homeCheckUrl, label: "Start a free home check", external: true };
+    ? { href: "#partnership-contact", label: "Talk to our team" }
+    : { href: "/contact", label: "Request a visit" };
 
-  return (
+  // aria-current also marks Services on each service page.
+  const isCurrent = (href: string) => pathname === href || (href === "/services" && (pathname.startsWith("/services/") || pathname === "/assessments"));
+
+  return (<>
+    <div className="top-strip">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6">
+        <Link href="/service-area" className="inline-flex min-h-11 items-center gap-2"><MapPin className="h-4 w-4 shrink-0" aria-hidden="true" /><span>Serving <span className="hidden sm:inline">all of </span>metro Denver</span></Link>
+        <p className="hidden lg:block">Licensed, insured occupational therapists and insured installers</p>
+        <a href={site.phoneHref} className="inline-flex min-h-11 items-center gap-2 font-extrabold"><Phone className="h-4 w-4 shrink-0" aria-hidden="true" />{site.phone}</a>
+      </div>
+    </div>
     <header className="sticky top-0 z-50 border-b border-ink/8 bg-cream/90 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 py-4">
         <Link href="/" onClick={() => setOpen(false)} aria-label="MyIntel home">
@@ -29,9 +37,9 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
               className={`inline-flex min-h-11 items-center whitespace-nowrap text-lg font-bold transition-colors hover:text-navy ${
-                pathname === item.href ? "text-navy" : "text-ink/70"
+                isCurrent(item.href) ? "text-navy" : "text-ink/70"
               }`}
             >
               {item.label}
@@ -42,7 +50,6 @@ export function Header() {
         <div className="hidden xl:block">
           <a
             href={cta.href}
-            {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="btn-primary whitespace-nowrap !px-5 !py-3 text-base"
           >
             {cta.label}
@@ -84,7 +91,6 @@ export function Header() {
           <a
             href={cta.href}
             onClick={() => setOpen(false)}
-            {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="btn-primary mt-5 w-full"
           >
             {cta.label}
@@ -92,6 +98,6 @@ export function Header() {
         </nav>
       )}
     </header>
-  );
+  </>);
 }
 

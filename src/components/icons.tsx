@@ -92,6 +92,13 @@ export const Calendar = (p: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+export const GrabBar = (p: SVGProps<SVGSVGElement>) => (
+  <Icon {...p}>
+    <path d="M5 7v7a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V7" />
+    <path d="M2 7h6M16 7h6" />
+  </Icon>
+);
+
 export const Mail = (p: SVGProps<SVGSVGElement>) => (
   <Icon {...p}>
     <rect width="20" height="16" x="2" y="4" rx="2" />

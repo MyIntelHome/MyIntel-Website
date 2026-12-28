@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { organizationLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
+import { MobileCallBar } from "@/components/MobileCallBar";
 import { FreeCallPopup } from "@/components/FreeCallPopup";
 import "./globals.css";
 
@@ -24,7 +25,7 @@ const nunitoSans = Nunito_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Help Seniors Stay Safely at Home in Denver`,
+    default: `${site.name} | Aging-in-Place Services in Denver`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -50,6 +51,7 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <Footer />
+        <MobileCallBar />
         <FreeCallPopup />
         <Analytics />
       </body>

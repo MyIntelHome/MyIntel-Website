@@ -3,7 +3,7 @@ export const site = {
   legalName: "MyIntel Co.",
   tagline: "Stay in the home you love",
   description:
-    "MyIntel helps older adults in the Denver area stay safely at home. We check the home for fall risks and set up fall sensors with no cameras and nothing to wear. If a fall is detected, the family members or caregivers you choose get an alert.",
+    "MyIntel helps older adults in the Denver area stay safely at home. We check homes for fall risks, take care of fixes like grab bars, non-slip surfaces and night lighting, and set up fall sensors that alert the family members or caregivers you choose.",
   url: "https://www.myintelhome.com",
   phone: "(720) 989-1123",
   phoneHref: "tel:+17209891123",
@@ -16,12 +16,15 @@ export const site = {
   websiteInquiryUrl: process.env.NEXT_PUBLIC_WEBSITE_INQUIRY_URL || "",
   facebookUrl: "https://www.facebook.com/profile.php?id=61572203865392",
   serviceArea: "the Denver metro area",
+  // Current launch offer, covers fall sensors only. Shown in the pop-up and on the fall sensors page. No end date was given.
+  offer: "25% off setup, sensors and monthly service",
   referralHref: "mailto:info@myintelhome.com?subject=MyIntel%20for%20care%20companies",
 };
 
 import { showPackages } from "@/lib/flags";
 
 export const nav = [
+  { label: "Services", href: "/services" },
   { label: "For families", href: "/families" },
   { label: "For care companies", href: "/partners" },
   ...(showPackages ? [{ label: "Packages", href: "/solutions" }] : []),
@@ -32,7 +35,6 @@ export const nav = [
 
 export const footerNav = [
   ...nav,
-  { label: "Home safety visits", href: "/assessments" },
   { label: "Guides", href: "/guides" },
   { label: "Where we work", href: "/service-area" },
 ];
@@ -41,8 +43,8 @@ export const footerNav = [
 export const trust = [
   { key: "monitoring", title: "Alerts go to people you choose", body: "If a fall sensor detects a fall, the family members or caregivers you set up get an alert on their phone." },
   { key: "ots", title: "Licensed, insured OTs", body: "Home safety visits are done by licensed, insured occupational therapists with CAPS certification." },
-  { key: "cameras", title: "No cameras", body: "Sensors notice movement, not faces. Nobody can see into the home." },
-  { key: "installers", title: "Insured professionals", body: "Every system is set up by insured, professional installers who show you how it works. We check back after." },
+  { key: "cameras", title: "No cameras inside", body: "Sensors notice movement, not faces. Nobody can see into the home." },
+  { key: "installers", title: "Insured professionals", body: "The work in your home is done by insured professionals who show you how everything works. We check back after." },
 ];
 
 // Public figures with their sources. Only add numbers from a named, checkable source.

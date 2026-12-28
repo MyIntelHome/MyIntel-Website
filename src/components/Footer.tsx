@@ -1,17 +1,27 @@
 import Link from "next/link";
 import { footerNav, site } from "@/lib/site";
+import { services } from "@/lib/services";
 import { LogoLockup } from "@/components/Logo";
 import { Calendar, Facebook, Mail, MapPin, Phone } from "@/components/icons";
 
 export function Footer() {
   return (
     <footer className="bg-navy-deep text-cream">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1.2fr]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.1fr_1fr_1.1fr]">
         <div>
           <LogoLockup dark className="h-14 w-auto" />
           <p className="mt-5 max-w-sm text-cream/85">
-            We help you stay in the home you love. We make it easier to get help and keep family in the loop.
+            Aging-in-place services for older adults and their families across metro Denver.
           </p>
+        </div>
+
+        <div>
+          <h3 className="font-display text-lg font-semibold">Services</h3>
+          <ul className="mt-4 space-y-2.5">
+            {services.map((s) => (
+              <li key={s.slug}><Link href={s.href} className="text-cream/85 transition-colors hover:text-cream">{s.name}</Link></li>
+            ))}
+          </ul>
         </div>
 
         <div>

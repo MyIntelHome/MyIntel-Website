@@ -18,8 +18,8 @@ import { Activity, ArrowRight, Check, ClipboardCheck, Close, Heart, Home, MapPin
  * Closing it snoozes the automatic opening for 14 days. Sending a request stops it for good.
  */
 
-// A real offer only. Example: "Founding families save 20% on sensors". Leave null for none.
-const OFFER: string | null = "25% off setup, sensors and monthly service";
+// The launch offer is for fall sensors. Set site.offer to change it everywhere.
+const OFFER = site.offer;
 
 const AUTO_PATHS = ["/", "/families", "/assessments", "/about", "/faq", "/service-area"];
 const SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
@@ -109,7 +109,7 @@ export function FreeCallPopup() {
 
   // Automatic opening, once per visit, on the main family pages only.
   useEffect(() => {
-    if (!AUTO_PATHS.includes(pathname)) return;
+    if (!AUTO_PATHS.includes(pathname) && !pathname.startsWith("/services")) return;
     const stored = readStore();
     if (stored.sent || (stored.snoozedAt && Date.now() - stored.snoozedAt < SNOOZE_MS)) return;
     try { if (sessionStorage.getItem(STORE_KEY)) return; } catch {}

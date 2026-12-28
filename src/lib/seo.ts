@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import { services } from "@/lib/services";
 import { serviceCities } from "@/lib/serviceArea";
 
 const defaultImage = { url: "/photos/stories/coming-home.webp", alt: "Older woman coming home from a walk with her dog." };
@@ -40,7 +41,8 @@ export const organizationLd = {
         { "@type": "AdministrativeArea", name: "Denver metro area, Colorado" },
         ...serviceCities.map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "State", name: "Colorado" } })),
       ],
-      knowsAbout: ["Aging in place", "Home safety for older adults", "Fall prevention", "Home safety assessments", "Fall detection sensors"],
+      knowsAbout: ["Aging in place", "Home safety for older adults", "Fall prevention", "Home safety assessments", "Fall detection sensors", "Grab bar installation", "Senior home safety-proofing", "Motion and night lighting", "Smart home setup"],
+      hasOfferCatalog: { "@type": "OfferCatalog", name: "Aging-in-place services", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.short, url: `${site.url}${s.href}` } })) },
       sameAs: [site.facebookUrl, "https://www.linkedin.com/company/myintel-co/"],
     },
     {

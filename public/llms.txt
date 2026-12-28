@@ -1,12 +1,12 @@
 # MyIntel
 
-> MyIntel (MyIntel Co.) helps older adults in the Denver metro area, Colorado, stay safely in their own homes. We check the home for fall risks and set up fall sensors with no cameras and nothing to wear. If a fall is detected, the family members or caregivers you choose get an alert. A help button answered 24/7 by a UL-listed response center is coming soon.
+> MyIntel (MyIntel Co.) helps older adults in the Denver metro area, Colorado, stay safely in their own homes. Services: home safety visits, fall sensors, home safety-proofing (non-slip stairs, tubs and rugs), grab bar installation, motion and night lighting, and smart home setup. A help button answered 24/7 by a UL-listed response center is coming soon.
 
 Key facts:
 - Service area: the Denver metro area, Colorado, including Denver, Aurora, Lakewood, Arvada, Westminster, Thornton, Northglenn, Commerce City, Brighton, Centennial, Englewood, Littleton, Greenwood Village, Wheat Ridge, Golden, Evergreen, Highlands Ranch, Parker, Castle Rock, Lone Tree, Broomfield, Boulder, Longmont, Louisville, Lafayette, Superior and Erie. The free online home check (HomeCheck) works anywhere.
 - Founded by Austin Gough. Contact: (720) 989-1123, info@myintelhome.com. We reply within one business day.
 - Home safety visits are done by licensed, insured occupational therapists with CAPS (Certified Aging-in-Place Specialist) certification.
-- No cameras. Room sensors notice movement, not faces.
+- Fall sensors alert the family members or caregivers the customer chooses. No cameras inside the home and nothing to wear.
 - Setup is done by insured, professional installers.
 - Pricing: quoted per home. Call for a quote.
 - MyIntel does not bill insurance or Medicare, and does not replace medical care or 911.
@@ -15,6 +15,12 @@ Key facts:
 ## Main pages
 
 - [Home](https://www.myintelhome.com/): What MyIntel does
+- [Services](https://www.myintelhome.com/services): Everything we do today
+- [Fall sensors](https://www.myintelhome.com/services/fall-sensors): Alerts to family if there is a fall
+- [Home safety-proofing](https://www.myintelhome.com/services/home-safety-proofing): Non-slip stairs, tubs, showers and rugs
+- [Grab bar installation](https://www.myintelhome.com/services/grab-bars): Showers, tubs, toilets and entries
+- [Motion and night lighting](https://www.myintelhome.com/services/safety-lighting): Lights that turn on by themselves
+- [Smart home setup](https://www.myintelhome.com/services/smart-home): Video doorbells, door locks and leak sensors
 - [For families](https://www.myintelhome.com/families): Helping a parent stay safely at home
 - [Home safety assessments](https://www.myintelhome.com/assessments): Free online home check and professional home safety visits
 - [For care companies](https://www.myintelhome.com/partners): Tools for home care agencies

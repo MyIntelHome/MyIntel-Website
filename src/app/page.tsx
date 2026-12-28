@@ -4,23 +4,24 @@ import { pageMeta } from "@/lib/seo";
 import type { ComponentType, SVGProps } from "react";
 import { site } from "@/lib/site";
 import { showPackages } from "@/lib/flags";
+import { serviceSteps } from "@/lib/serviceSteps";
 import { EditorialHero } from "@/components/EditorialHero";
 import { EditorialImage } from "@/components/EditorialImage";
 import { CtaBand } from "@/components/CtaBand";
-import { DayWithMyIntel } from "@/components/DayWithMyIntel";
-import { TrustRow } from "@/components/Proof";
+import { ServiceGrid } from "@/components/ServiceGrid";
+import { ComingSoon } from "@/components/ComingSoon";
+import { VideoSection } from "@/components/VideoSection";
+import { Steps } from "@/components/Proof";
 import { Activity, ArrowRight, Bell, Check, ClipboardCheck, DoorOpen, Home, Moon, Phone, PersonStanding, Sparkles, Wrench } from "@/components/icons";
 
 /**
- * Homepage, kept deliberately short. Written for two readers: adult children of older adults,
- * and home care companies. Each gets one panel and one link to its own page.
+ * Homepage for a local service business: what we do, where, how to reach us, who we are.
+ * Written mostly for adult children of older adults. Care companies get one band and their own page.
  */
-export const metadata: Metadata = pageMeta({ path: "/", absoluteTitle: true, title: "MyIntel | Help Seniors Stay Safely at Home in Denver", description: "MyIntel helps older adults in the Denver area stay safely at home and keeps family in the loop. Free online home check, home safety visits by licensed occupational therapists, and tools for home care companies." });
+export const metadata: Metadata = pageMeta({ path: "/", absoluteTitle: true, title: "Aging-in-Place Services in Denver | MyIntel", description: "Local aging-in-place services for metro Denver. Home safety visits by licensed occupational therapists, fall sensors, grab bars, safety-proofing, night lighting and smart home setup." });
 
-const audiences = [
-  { label: "For families", title: "Know they are okay, from wherever you are.", image: "/photos/editorial/family-connection.png", alt: "Father and adult daughter laughing over a photo album at the kitchen table", points: ["A licensed occupational therapist checks the home for fall risks", "Fall sensors alert you if they fall. No cameras, nothing to wear.", "Your parent chooses who gets updates"], href: "/families", link: "How MyIntel helps families" },
-  { label: "For care companies", title: "Know what happens between visits.", image: "/photos/app-nightstand.jpg", alt: "Phone on a nightstand showing a MyIntel list of residents and recent alerts, with a sensor on the wall", points: ["Fall alerts sent to the staff you choose", "Sensors, training and support for your team", "Coming soon: one dashboard for every client"], href: "/partners", link: "MyIntel for care companies" },
-];
+const promises = ["Licensed, insured occupational therapists", "Insured professionals for work in the home", "A clear price before any work starts"];
+const cities = ["Denver", "Aurora", "Lakewood", "Arvada", "Westminster", "Thornton", "Centennial", "Littleton", "Highlands Ranch", "Parker", "Castle Rock", "Broomfield", "Boulder", "Longmont"];
 
 type Feature = { icon: ComponentType<SVGProps<SVGSVGElement>>; text: string };
 const plans: { id: string; name: string; tag: string; bestFor: string; base?: string; features: Feature[]; devices: number }[] = [
@@ -45,28 +46,30 @@ const plans: { id: string; name: string; tag: string; bestFor: string; base?: st
 
 export default function HomePage() {
   return <>
-    <EditorialHero eyebrow="Aging in place in Denver" title={<><span className="block text-balance">Peace of mind for you.</span><span className="block text-balance text-blue">Independence for them.</span></>} body="MyIntel helps older adults stay safely in their own homes and lets family know if they fall. For families in the Denver area and the home care companies that serve them." image="/photos/stories/coming-home.webp" alt="Older woman coming home from a walk with her dog.">
+    <EditorialHero eyebrow="Serving metro Denver" title={<span className="text-balance">Aging-in-place services for <span className="text-blue">Denver homes.</span></span>} body="We make homes safer for older adults, and we help family know if something goes wrong. Start with one small fix or let us look at the whole home." image="/photos/editorial/home-visit.png" alt="A woman going over a home safety plan with an older adult at the kitchen table.">
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-        <a href={site.homeCheckUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Start a free home check <ArrowRight className="h-5 w-5" /></a>
-        <Link href="/partners" className="btn-outline">For care companies <ArrowRight className="h-5 w-5" /></Link>
+        <Link href="/contact" className="btn-primary">Request a visit <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
+        <a href={site.homeCheckUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">Start a free home check</a>
       </div>
+      <ul className="mt-7 space-y-2">{promises.map(p => <li key={p} className="flex gap-3 text-lg font-bold text-navy"><Check className="mt-1 h-5 w-5 shrink-0 text-blue" aria-hidden="true" />{p}</li>)}</ul>
     </EditorialHero>
 
-    <section className="story-section story-tint" aria-labelledby="who-title">
-      <div className="container-x">
-        <p className="eyebrow">Who we help</p>
-        <h2 id="who-title" className="story-title mt-4">For families and the care teams who help them.</h2>
-        <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">{audiences.map(a => <article key={a.label}>
-          <EditorialImage src={a.image} alt={a.alt} fit="cover" className="aspect-[16/10] rounded-3xl" sizes="(min-width: 1024px) 50vw, 100vw" />
-          <p className="mt-6 text-base font-bold uppercase tracking-wider text-blue-dark">{a.label}</p>
-          <h3 className="mt-2 font-display text-3xl font-extrabold leading-tight text-navy">{a.title}</h3>
-          <ul className="mt-5 space-y-3">{a.points.map(pt => <li key={pt} className="flex gap-3 text-lg leading-relaxed text-clay"><Check className="mt-1 h-5 w-5 shrink-0 text-blue" aria-hidden="true" />{pt}</li>)}</ul>
-          <Link href={a.href} className="story-link mt-5">{a.link} <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
-        </article>)}</div>
-      </div>
-    </section>
+    <section className="story-section story-tint" aria-labelledby="services-title"><div className="container-x">
+      <p className="eyebrow">What we do</p><h2 id="services-title" className="story-title mt-4 max-w-3xl">Help for every part of the home.</h2>
+      <ServiceGrid />
+    </div></section>
 
-    <DayWithMyIntel />
+    <Steps eyebrow="How it works" title="Three steps, no surprises." steps={serviceSteps} />
+
+    <section className="story-section story-tint" aria-labelledby="austin-title"><div className="container-x founder-row">
+      <EditorialImage src="/photos/austin-gough.jpg" alt="Austin Gough, founder of MyIntel." className="founder-photo" sizes="(min-width: 768px) 320px, 100vw" />
+      <div><p className="eyebrow">Your local team</p><h2 id="austin-title" className="story-title mt-4">Hi, I&apos;m Austin.</h2>
+        <p className="story-lead mt-5">&ldquo;I built these solutions for my own family. My grandparents are a huge part of my life, and I care about them deeply.&rdquo;</p>
+        <p className="story-lead mt-4">Austin started MyIntel here in Denver and is your main point of contact, from your first call through setup and beyond.</p>
+        <Link href="/about" className="story-link mt-5">More about us <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link></div>
+    </div></section>
+
+    <VideoSection />
 
     {showPackages && <section className="story-section container-x" aria-labelledby="home-plans">
       <div className="story-heading"><div><p className="eyebrow">Three plans</p><h2 id="home-plans" className="story-title mt-4">Start simple. Add help as needs grow.</h2></div><p className="story-lead">Every plan includes a help button answered 24/7 and free professional setup. Each step up covers more of the home.</p></div>
@@ -80,10 +83,20 @@ export default function HomePage() {
       <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><p className="text-lg text-navy">Prices are being finalized. Call <a href={site.phoneHref} className="font-bold underline underline-offset-4">{site.phone}</a> for a quote for your home.</p><Link href="/solutions" className="story-link">Compare plans in detail <ArrowRight aria-hidden="true" className="h-5 w-5" /></Link></div>
     </section>}
 
-    <TrustRow eyebrow="Why families and care teams trust us" title="Who is looking out for them.">
-      <figure className="trust-quote"><blockquote>&ldquo;The system has given us so much peace of mind.&rdquo;</blockquote><figcaption>Alice Koehn <span>MyIntel client</span></figcaption></figure>
-    </TrustRow>
+    <section className="story-section story-tint" aria-labelledby="area-title"><div className="container-x">
+      <div className="story-heading"><div><p className="eyebrow">Where we work</p><h2 id="area-title" className="story-title mt-4">Your neighbors in metro Denver.</h2></div>
+        <figure className="local-quote"><blockquote>&ldquo;The system has given us so much peace of mind.&rdquo;</blockquote><figcaption>Alice Koehn, MyIntel client</figcaption></figure></div>
+      <ul className="city-list mt-10">{cities.map(c => <li key={c}>{c}</li>)}</ul>
+      <Link href="/service-area" className="story-link mt-6">See every city we serve <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
+    </div></section>
 
-    <CtaBand title="Start with a free home check." body="Pick the rooms, answer a few short questions and see what may need a closer look. Run a care company? Let's talk about your team." secondary={{ label: "For care companies", href: "/partners" }} />
+    <ComingSoon />
+
+    <section className="care-band" aria-labelledby="care-title"><div className="container-x flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div><h2 id="care-title" className="text-2xl font-extrabold text-navy sm:text-3xl">Run a home care company?</h2><p className="mt-2 max-w-2xl text-lg leading-relaxed text-clay">We supply fall sensors and train your staff, so your team hears about a fall between visits.</p></div>
+      <Link href="/partners" className="btn-outline shrink-0">MyIntel for care companies <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
+    </div></section>
+
+    <CtaBand primary="contact" title="Let's make their home safer." body="Tell us what worries you. We will talk it through and help you decide what to do first." />
   </>;
 }
