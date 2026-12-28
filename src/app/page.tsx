@@ -18,7 +18,7 @@ import { Activity, ArrowRight, Bell, Check, ClipboardCheck, DoorOpen, Home, Moon
  * Homepage for a local service business: what we do, where, how to reach us, who we are.
  * Written mostly for adult children of older adults. Care companies get one band and their own page.
  */
-export const metadata: Metadata = pageMeta({ path: "/", absoluteTitle: true, title: "Aging-in-Place Services in Denver | MyIntel", description: "Local aging-in-place services for metro Denver. Home safety visits by licensed occupational therapists, fall sensors, grab bars, safety-proofing, night lighting and smart home setup." });
+export const metadata: Metadata = pageMeta({ path: "/", absoluteTitle: true, title: "Aging-in-Place Services in Denver | MyIntel", description: "Help an older adult stay safe in the home they love. Local aging-in-place services for metro Denver: home safety visits, fall sensors, grab bars, safety-proofing and night lighting." });
 
 const promises = ["Licensed, insured occupational therapists", "Insured professionals for work in the home", "A clear price before any work starts"];
 const cities = ["Denver", "Aurora", "Lakewood", "Arvada", "Westminster", "Thornton", "Centennial", "Littleton", "Highlands Ranch", "Parker", "Castle Rock", "Broomfield", "Boulder", "Longmont"];
@@ -46,7 +46,7 @@ const plans: { id: string; name: string; tag: string; bestFor: string; base?: st
 
 export default function HomePage() {
   return <>
-    <EditorialHero eyebrow="Serving metro Denver" title={<span className="text-balance">Aging-in-place services for <span className="text-blue">Denver homes.</span></span>} body="We make homes safer for older adults, and we help family know if something goes wrong. Start with one small fix or let us look at the whole home." image="/photos/editorial/home-visit.png" alt="A woman going over a home safety plan with an older adult at the kitchen table.">
+    <EditorialHero eyebrow="Aging-in-place help in metro Denver" title={<span className="text-balance">Stay safe in the <span className="text-blue">home you love.</span></span>} body="Worried about a parent, or planning ahead for yourself? You do not need to know what to buy or fix. Tell us what worries you, and we will take it from there." image="/photos/editorial/home-visit.png" alt="A woman going over a home safety plan with an older adult at the kitchen table.">
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
         <Link href="/contact" className="btn-primary">Request a visit <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
         <a href={site.homeCheckUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">Start a free home check</a>
@@ -55,7 +55,7 @@ export default function HomePage() {
     </EditorialHero>
 
     <section className="story-section story-tint" aria-labelledby="services-title"><div className="container-x">
-      <p className="eyebrow">What we do</p><h2 id="services-title" className="story-title mt-4 max-w-3xl">Help for every part of the home.</h2>
+      <p className="eyebrow">Start with the worry</p><h2 id="services-title" className="story-title mt-4 max-w-3xl">What is on your mind?</h2><p className="story-lead mt-5 max-w-3xl">Pick the one that sounds like your family. We will work out the right fix together.</p>
       <ServiceGrid />
     </div></section>
 
@@ -93,7 +93,7 @@ export default function HomePage() {
     <ComingSoon />
 
     <section className="care-band" aria-labelledby="care-title"><div className="container-x flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-      <div><h2 id="care-title" className="text-2xl font-extrabold text-navy sm:text-3xl">Run a home care company?</h2><p className="mt-2 max-w-2xl text-lg leading-relaxed text-clay">We supply fall sensors and train your staff, so your team hears about a fall between visits.</p></div>
+      <div><h2 id="care-title" className="text-2xl font-extrabold text-navy sm:text-3xl">Run a home care company?</h2><p className="mt-2 max-w-2xl text-lg leading-relaxed text-clay">Your team can hear about a fall between visits, not at the next one. We supply the sensors and train your staff.</p></div>
       <Link href="/partners" className="btn-outline shrink-0">MyIntel for care companies <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
     </div></section>
 

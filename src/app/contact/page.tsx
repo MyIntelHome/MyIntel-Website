@@ -9,7 +9,7 @@ import { WebsiteInquiryForm } from "@/components/WebsiteInquiryForm";
 export const metadata: Metadata = pageMeta({ path: "/contact", title: "Contact MyIntel in Denver", description: "Talk with MyIntel about home safety for an older adult, a quote or setup. Call (720) 989-1123, email info@myintelhome.com or send a note. We reply within one business day." });
 export default function ContactPage(){
  return <>
-  <PageHero eyebrow="Contact" title="Let&apos;s talk about your home." body="Ready for a MyIntel system, looking for a quote or asking about a parent? Talk with a real person in Denver. No online home check required." />
+  <PageHero eyebrow="Contact" title="Let&apos;s talk about your home." body="Worried about a parent, or planning ahead for yourself? You do not need to have it figured out. Talk with a real person in Denver. No online home check required." />
   <section className="container-x pb-16 lg:pb-24"><div className="inquiry-contact-layout"><WebsiteInquiryForm type="contact" /><div className="contact-open-grid inquiry-contact-options">
    <div><h2 className="story-title">Call us.</h2><p className="story-lead mt-4">The fastest way to get a quote or ask a question.</p><a href={site.phoneHref} className="btn-primary mt-6"><Phone className="h-5 w-5" />{site.phone}</a></div>
    <div><h2 className="story-title">Book a video call.</h2><p className="story-lead mt-4">Pick a time that works for you. It is a 30-minute call on Google Meet.</p><a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6"><Calendar className="h-5 w-5" />Pick a time</a></div>

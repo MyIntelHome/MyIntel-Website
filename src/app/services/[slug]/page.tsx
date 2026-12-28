@@ -34,20 +34,20 @@ export default async function ServicePage({ params }: Props) {
     <JsonLd data={faqLd(p.faqs)} />
     <PageHero eyebrow={`${s.name} in metro Denver`} title={p.title} body={p.body}>
       {p.offer && <p className="offer-pill">{site.offer}</p>}
-      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap"><Link href="/contact" className="btn-primary">Get a quote <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link><a href={site.phoneHref} className="btn-outline"><Phone className="h-5 w-5" aria-hidden="true" />{site.phone}</a></div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap"><Link href="/contact" className="btn-primary">Request a visit <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link><a href={site.phoneHref} className="btn-outline"><Phone className="h-5 w-5" aria-hidden="true" />{site.phone}</a></div>
     </PageHero>
-    <section className="story-section" aria-labelledby="includes-title"><div className="container-x story-faq-layout">
-      <div><h2 id="includes-title" className="story-title">{p.includesTitle}</h2>{p.photo && <EditorialImage src={p.photo.src} alt={p.photo.alt} className="mt-8 aspect-[4/3] rounded-[2rem]" />}</div>
-      <dl className="story-lines">{p.includes.map(i => <div key={i.title}><dt>{i.title}</dt><dd>{i.body}</dd></div>)}</dl>
+    <section className="story-section" aria-labelledby="better-title"><div className="container-x story-faq-layout">
+      <div><h2 id="better-title" className="story-title">What gets better.</h2>{p.photo && <EditorialImage src={p.photo.src} alt={p.photo.alt} className="mt-8 aspect-[4/3] rounded-[2rem]" />}</div>
+      <dl className="story-lines">{p.better.map(i => <div key={i.title}><dt>{i.title}</dt><dd>{i.body}</dd></div>)}</dl>
     </div></section>
     <section className="story-section story-tint"><div className="container-x service-fit">
-      <div><h2 className="story-title">Who it helps.</h2><ul className="mt-6 space-y-3">{p.goodFor.map(g => <li key={g} className="flex gap-3 text-xl leading-relaxed text-navy"><Check className="mt-1.5 h-5 w-5 shrink-0 text-blue" aria-hidden="true" />{g}</li>)}</ul></div>
-      <div className="routine-card"><h2 className="text-2xl font-extrabold text-navy">Good to know</h2><ul className="limits-list mt-5">{p.goodToKnow.map(g => <li key={g}>{g}</li>)}</ul></div>
+      <div><h2 className="story-title">Does this sound familiar?</h2><ul className="mt-6 space-y-3">{p.signs.map(g => <li key={g} className="flex gap-3 text-xl leading-relaxed text-navy"><Check className="mt-1.5 h-5 w-5 shrink-0 text-blue" aria-hidden="true" />{g}</li>)}</ul></div>
+      <div className="routine-card"><h2 className="text-2xl font-extrabold text-navy">How we do it</h2><p className="mt-3 text-lg leading-relaxed text-clay">{p.how}</p><h3 className="mt-7 text-xl font-extrabold text-navy">Good to know</h3><ul className="limits-list mt-5">{p.goodToKnow.map(g => <li key={g}>{g}</li>)}</ul></div>
     </div></section>
     <Steps eyebrow="How it works" title="Three steps, no surprises." steps={serviceSteps} />
     <section className="story-section story-tint" aria-labelledby="faq-title"><div className="container-x story-faq-layout"><h2 id="faq-title" className="story-title">What people ask.</h2><div className="simple-faq">{p.faqs.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
-    <section className="story-section" aria-labelledby="more-services"><div className="container-x"><h2 id="more-services" className="story-title">Other ways we can help.</h2><ServiceGrid skip={s.slug} /></div></section>
+    <section className="story-section" aria-labelledby="more-services"><div className="container-x"><h2 id="more-services" className="story-title">Something else on your mind?</h2><ServiceGrid skip={s.slug} /></div></section>
     <GuideLinks tint slugs={p.guides} />
-    <CtaBand primary="contact" title="Let's look at the home together." body="Tell us what you need. You will get a clear price before any work starts." />
+    <CtaBand primary="contact" title="Let's look at the home together." body="Tell us what worries you. You will get a clear price before any work starts." />
   </>;
 }

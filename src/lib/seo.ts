@@ -42,7 +42,7 @@ export const organizationLd = {
         ...serviceCities.map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "State", name: "Colorado" } })),
       ],
       knowsAbout: ["Aging in place", "Home safety for older adults", "Fall prevention", "Home safety assessments", "Fall detection sensors", "Grab bar installation", "Senior home safety-proofing", "Motion and night lighting", "Smart home setup"],
-      hasOfferCatalog: { "@type": "OfferCatalog", name: "Aging-in-place services", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.short, url: `${site.url}${s.href}` } })) },
+      hasOfferCatalog: { "@type": "OfferCatalog", name: "Aging-in-place services", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.page?.metaDescription ?? s.short, url: `${site.url}${s.href}` } })) },
       sameAs: [site.facebookUrl, "https://www.linkedin.com/company/myintel-co/"],
     },
     {

@@ -9,6 +9,7 @@ import { GuideLinks } from "@/components/GuideLinks";
 import { DayWithMyIntel } from "@/components/DayWithMyIntel";
 import { Steps, TrustRow } from "@/components/Proof";
 import { site } from "@/lib/site";
+import { serviceSteps } from "@/lib/serviceSteps";
 import { ArrowRight, Phone } from "@/components/icons";
 
 export const metadata: Metadata = pageMeta({ path: "/families", title: "Help a Parent Stay Safely at Home in Denver", description: "Help a parent stay safely in the home they love. A home safety visit, fall sensors with no cameras and nothing to wear, and alerts to the family members you choose." });
@@ -21,12 +22,12 @@ const questions=[
 export default function FamiliesPage(){
  return <>
   <JsonLd data={faqLd(questions)} />
-  <EditorialHero eyebrow="For families" title="Know they're okay, without calling five times a day." body="Your parent wants to stay in their own home. You want to know they are safe. MyIntel checks the home for fall risks and sets up fall sensors with no cameras. If they fall, you get an alert on your phone." image="/photos/stories/family-time.webp" alt="Father and daughter sharing tea and a laugh on a porch.">
-   <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap"><a href="/contact#free-call" className="btn-primary">Get a free call <ArrowRight className="h-5 w-5" /></a><a href={site.phoneHref} className="btn-outline"><Phone className="h-5 w-5" />{site.phone}</a></div><p className="mt-5 text-lg text-clay">Tell us what your family needs. No online home check required.</p>
+  <EditorialHero eyebrow="For families" title="Know they're okay, without calling five times a day." body="Your parent wants to stay in their own home. You want to know they are safe. We help make the home safer, and if a fall is detected, you get an alert on your phone." image="/photos/stories/family-time.webp" alt="Father and daughter sharing tea and a laugh on a porch.">
+   <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap"><a href="/contact#free-call" className="btn-primary">Get a free call <ArrowRight className="h-5 w-5" /></a><a href={site.phoneHref} className="btn-outline"><Phone className="h-5 w-5" />{site.phone}</a></div><p className="mt-5 text-lg text-clay">Not sure what your family needs? That is okay. We will help you work it out.</p>
   </EditorialHero>
   <DayWithMyIntel />
   <section className="story-section container-x"><div className="story-split"><figure className="m-0"><EditorialImage src="/photos/packages/family-dashboard.webp" alt="Mother and daughter looking at an example MyIntel screen together." fit="contain" className="aspect-[4/3] rounded-[2rem]" /><figcaption className="story-caption">An example screen. What you see depends on the sensors in the home.</figcaption></figure><div><p className="eyebrow">Their home. Their say.</p><h2 className="story-title mt-4">Help that respects their independence.</h2><div className="story-lead mt-5 space-y-5"><p>Ask what matters to your parent. What do they want to keep doing? Where would a little help feel good?</p><p>Then choose the help together. Your parent decides who gets updates, and there are no cameras inside the home.</p></div><Link href="/contact" className="story-link mt-6">Talk with us about their home <ArrowRight aria-hidden="true" className="h-5 w-5" /></Link></div></div></section>
-  <Steps tint eyebrow="Getting started" title="You don't have to figure this out alone." />
+  <Steps tint eyebrow="Getting started" title="You don't have to figure this out alone." steps={serviceSteps} />
   <TrustRow />
   <section className="story-section story-tint"><div className="container-x story-faq-layout"><div><p className="eyebrow">A few answers</p><h2 className="story-title mt-4">What families ask.</h2><Link href="/faq" className="story-link mt-6">More questions <ArrowRight aria-hidden="true" className="h-5 w-5" /></Link></div><div className="simple-faq">{questions.map(f=><details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
   <GuideLinks title="Plain answers for families." slugs={["help-aging-parent-live-alone", "signs-parent-needs-help-at-home", "medical-alert-vs-fall-sensors"]} />

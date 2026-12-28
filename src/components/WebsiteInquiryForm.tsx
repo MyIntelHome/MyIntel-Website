@@ -60,7 +60,7 @@ export function WebsiteInquiryForm({ type, light = false }: { type: "contact" | 
         <div className="inquiry-field"><label htmlFor={`${prefix}-relationship`}>Who is the help for?</label><select id={`${prefix}-relationship`} name="relationship" required defaultValue=""><option value="" disabled>Choose one</option><option value="myself">Myself</option><option value="parent_or_relative">A parent or relative</option><option value="someone_else">Someone else</option></select></div>
         {field("postalCode", "ZIP code (optional)", { autoComplete: "postal-code", maxLength: 5, pattern: "[0-9]{5}", title: "Use a 5-digit ZIP code." })}
       </>}
-      <div className="inquiry-field"><label htmlFor={`${prefix}-message`}>{company ? "How can we help your team?" : "How can we help?"}</label><textarea id={`${prefix}-message`} name="message" rows={4} required maxLength={3000} /></div>
+      <div className="inquiry-field"><label htmlFor={`${prefix}-message`}>{company ? "How can we help your team?" : "What worries you most? It is okay if you are not sure what you need."}</label><textarea id={`${prefix}-message`} name="message" rows={4} required maxLength={3000} /></div>
       <div className="inquiry-trap" aria-hidden="true"><label htmlFor={`${prefix}-website`}>Leave this blank</label><input id={`${prefix}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" maxLength={200} /></div>
       <label className="inquiry-consent"><input name="contactConsent" type="checkbox" required /><span>Yes, MyIntel may call or email me about this note.</span></label>
       <button type="submit" className={light ? "btn-light" : "btn-primary"} disabled={busy}>{busy ? "Sending..." : "Send your note"}</button>
