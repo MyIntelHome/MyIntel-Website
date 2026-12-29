@@ -16,8 +16,9 @@ export const site = {
   websiteInquiryUrl: process.env.NEXT_PUBLIC_WEBSITE_INQUIRY_URL || "",
   facebookUrl: "https://www.facebook.com/profile.php?id=61572203865392",
   serviceArea: "the Denver metro area",
-  // Current launch offer, covers fall sensors only. Shown in the pop-up and on the fall sensors page. No end date was given.
-  offer: "25% off setup, sensors and monthly service",
+  // Discount line for the pop-up and the fall sensors page. Empty means no offer is shown.
+  // Turned off Dec 29, 2026. Was: 25% off setup, sensors and monthly service (fall sensors only).
+  offer: "",
   referralHref: "mailto:info@myintelhome.com?subject=MyIntel%20for%20care%20companies",
 };
 

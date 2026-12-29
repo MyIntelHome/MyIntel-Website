@@ -18,7 +18,7 @@ import { Activity, ArrowRight, Check, ClipboardCheck, Close, Heart, Home, MapPin
  * Closing it snoozes the automatic opening for 14 days. Sending a request stops it for good.
  */
 
-// The launch offer is for fall sensors. Set site.offer to change it everywhere.
+// Empty when no discount is running. Set site.offer to change it everywhere.
 const OFFER = site.offer;
 
 const AUTO_PATHS = ["/", "/families", "/assessments", "/about", "/faq", "/service-area"];

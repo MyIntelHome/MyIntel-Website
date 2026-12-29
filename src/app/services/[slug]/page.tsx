@@ -33,7 +33,7 @@ export default async function ServicePage({ params }: Props) {
     <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: s.name, path: s.href }])} />
     <JsonLd data={faqLd(p.faqs)} />
     <PageHero eyebrow={`${s.name} in metro Denver`} title={p.title} body={p.body}>
-      {p.offer && <p className="offer-pill">{site.offer}</p>}
+      {p.offer && site.offer && <p className="offer-pill">{site.offer}</p>}
       <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap"><Link href="/contact" className="btn-primary">Request a visit <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link><a href={site.phoneHref} className="btn-outline"><Phone className="h-5 w-5" aria-hidden="true" />{site.phone}</a></div>
     </PageHero>
     <section className="story-section" aria-labelledby="better-title"><div className="container-x story-faq-layout">
